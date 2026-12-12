@@ -1,0 +1,194 @@
+---
+layout: default
+title: Products
+description: "The tools, contracts, and dashboards FIDL builds and runs today, across the storage market, QoS verification, incentive infrastructure, and the data commons."
+permalink: /products/
+---
+
+<section class="hero" style="padding-bottom:0;">
+  <div class="wrap">
+    <span class="eyebrow">Products &amp; tools</span>
+    <h1>What we build and run, today</h1>
+    <p class="lede">
+      Everything below is live code, maintained in the open. Start with FCSS if you
+      want to store data; browse the rest if you're building on the same
+      infrastructure or want to verify how it works.
+    </p>
+  </div>
+</section>
+
+<section id="market">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left; margin-bottom:20px;">
+      <h2 class="mt-0">The storage market</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>PoRep Market V2</h3>
+        <p>
+          Smart contracts coordinating storage deals between clients and storage
+          providers: matches deal requests to provider offers, validates storage
+          evidence, tracks provider capacity and deal state, and controls settlement
+          through per-deal Filecoin&nbsp;Pay validators. Deployed on Filecoin mainnet.
+        </p>
+        <div class="links">
+          <a href="https://github.com/fidlabs/porep-market" target="_blank" rel="noopener">Repository</a>
+          <a href="https://github.com/fidlabs/filecoin-porep-market-tooling" target="_blank" rel="noopener">CLI tooling</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Filecoin Cold Storage Service (FCSS)</h3>
+        <p>
+          The client-facing product built on PoRep Market V2: cryptographically
+          verifiable, off-site preservation for enterprise datasets, with retrievability,
+          bandwidth, latency, and duration terms you set yourself. Onboard with a coding
+          agent or two scripts &mdash; no blockchain experience required.
+        </p>
+        <div class="links">
+          <a href="{{ '/tools/fcss/' | relative_url }}">Onboarding guide</a>
+          <a href="https://github.com/fidlabs/agent-skills" target="_blank" rel="noopener">Agent skill</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quality-of-service">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left; margin-bottom:20px;">
+      <h2 class="mt-0">Quality-of-service verification</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>SLA Contracts &amp; SLI Oracle</h3>
+        <p>
+          An on-chain SLA registry plus an oracle service that posts off-chain
+          SLI measurements (retrievability, bandwidth, latency) against those SLAs,
+          so service-level compliance can be scored and audited from on-chain data
+          instead of a provider's word.
+        </p>
+        <div class="links">
+          <a href="https://github.com/fidlabs/sla-allocator-contracts" target="_blank" rel="noopener">SLA contracts</a>
+          <a href="https://github.com/fidlabs/filecoin-oracle-service" target="_blank" rel="noopener">SLI oracle</a>
+          <a href="https://github.com/fidlabs/bandwidth-measurement-system" target="_blank" rel="noopener">Measurement system</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Large Paid Retrievals</h3>
+        <p>
+          HTTP tooling for retrieving pieces from PoRep Market V2 deals &mdash; free
+          endpoints for public datasets, and metered paid retrieval settled on-chain
+          over Filecoin&nbsp;Pay via the Machine Payments Protocol, for datasets whose
+          owners charge for bandwidth.
+        </p>
+        <div class="links">
+          <a href="https://github.com/fidlabs/large-paid-retrievals" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="incentives">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left; margin-bottom:20px;">
+      <h2 class="mt-0">Incentive infrastructure</h2>
+      <p style="margin:0;">Filecoin Plus and DataCap are winding down in favor of FIP&#8209;0118, &ldquo;Solstice&rdquo; &mdash; a Service Reward Actor paid directly from the block reward. FIDL runs the public infrastructure that keeps it observable and on schedule.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Solstice Watchtower</h3>
+        <p>
+          Reads what lands on chain for Solstice (the Service Weight Actor and
+          Service Reward Actor under FIP&#8209;0118), records it publicly, and alerts
+          when an expected on-chain step is overdue.
+        </p>
+        <div class="links">
+          <a href="https://watchtower.fidl.tech" target="_blank" rel="noopener">Live watchtower</a>
+          <a href="https://github.com/fidlabs/solstice-watchtower" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Solstice Cranker</h3>
+        <p>
+          Automates the permissionless quarterly on-chain steps Solstice depends on
+          (submitting shares, running the quarterly gate check) so the reward system
+          keeps moving on schedule even if no one else sends the transaction first.
+        </p>
+        <div class="links">
+          <a href="https://github.com/fidlabs/solstice-cranker" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transparency">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left; margin-bottom:20px;">
+      <h2 class="mt-0">Dashboards &amp; the data commons</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Filecoin Tempo</h3>
+        <p>
+          Dashboards for transparency into the full lifecycle of a dataset stored on
+          Filecoin &mdash; from onboarding through ongoing proof and retrieval health.
+        </p>
+        <div class="links">
+          <a href="https://github.com/fidlabs/filecoin-tempo" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>TOADS &amp; the Commons Directory</h3>
+        <p>
+          Filecoin isn't only a storage network &mdash; it's infrastructure for
+          preserving public-interest information. TOADS (The Open Access Dataset
+          Standard) defines how to prepare publicly-accessible datasets; the
+          directory is where anyone can find publicly-retrievable datasets on
+          Filecoin and IPFS.
+        </p>
+        <div class="links">
+          <a href="https://toads.directory" target="_blank" rel="noopener">Commons Directory</a>
+          <a href="https://github.com/fidlabs/data-prep-standard" target="_blank" rel="noopener">TOADS specification</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="legacy">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left; margin-bottom:20px;">
+      <h2 class="mt-0">Filecoin Plus tooling (legacy, in wind-down)</h2>
+      <p style="margin:0;">
+        We built and still maintain the tooling below for the Filecoin Plus /
+        DataCap era. It remains available while DataCap winds down under
+        FIP&#8209;0118, but it is no longer where our new work is focused.
+      </p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Compliance Data Platform</h3>
+        <p>Reliable on-chain-event-based data sources behind Fil+ compliance reporting.</p>
+        <div class="links"><a href="https://cdp.allocator.tech/docs" target="_blank" rel="noopener">CDP docs</a></div>
+      </div>
+      <div class="card">
+        <h3>Allocator &amp; Governance Portals</h3>
+        <p>Day-to-day DataCap allocation management, applications, refreshes, and RKH workflows.</p>
+        <div class="links">
+          <a href="http://allocator.tech" target="_blank" rel="noopener">Allocator Portal</a>
+          <a href="https://apply.allocator.tech" target="_blank" rel="noopener">Governance Portal</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>KYC &amp; Faucet</h3>
+        <p>Gitcoin Passport identity checks and a small-DataCap faucet for testing Fil+ workflows.</p>
+        <div class="links">
+          <a href="https://github.com/fidlabs/filplus-kyc-portal" target="_blank" rel="noopener">KYC portal</a>
+          <a href="https://github.com/fidlabs/filplus-faucet" target="_blank" rel="noopener">Faucet</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

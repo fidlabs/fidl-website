@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<div class="wrap prose">
+  <p><a href="{{ '/news/' | relative_url }}">&larr; All news</a></p>
+  <h1>{{ page.title }}</h1>
+  <p class="page-lede">{{ page.date | date: "%B %-d, %Y" }}{% if page.era %} &middot; {{ page.era }}{% endif %}</p>
+  {{ content }}
+</div>

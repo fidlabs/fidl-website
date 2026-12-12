@@ -1,0 +1,63 @@
+---
+layout: prose
+title: Documentation
+description: "Where to find the real documentation behind everything FIDL builds and runs."
+lede: "Every product has its own repository and docs — this page is the index."
+permalink: /docs/
+---
+
+## Storage market
+
+- **[PoRep Market V2](https://github.com/fidlabs/porep-market)** — contracts, deal
+  lifecycle, and deployment addresses for the deal-matching and settlement layer.
+- **[Filecoin Cold Storage Service onboarding]({{ '/tools/fcss/' | relative_url }})** — the
+  client-facing onboarding guide, agent prompt, and scripts.
+- **[filecoin-porep-market-tooling](https://github.com/fidlabs/filecoin-porep-market-tooling)** —
+  Python CLI for interacting with PoRep Market contracts directly.
+- **[Agent Skills](https://github.com/fidlabs/agent-skills)** — the `fcss-client`
+  Claude Code skill that drives the agent-based onboarding flow end to end.
+
+## Quality-of-service verification
+
+- **[SLA Allocator Contracts](https://github.com/fidlabs/sla-allocator-contracts)** —
+  on-chain SLA registry and scoring.
+- **[SLI Oracle Service](https://github.com/fidlabs/filecoin-oracle-service)** —
+  pipeline that posts off-chain SLI measurements on-chain against SLA terms.
+- **[Bandwidth Measurement System](https://github.com/fidlabs/bandwidth-measurement-system)** —
+  auditable endpoint reachability, consistency, latency, and throughput signals.
+- **[Large Paid Retrievals](https://github.com/fidlabs/large-paid-retrievals)** —
+  free and metered piece retrieval over HTTP, settled via Filecoin Pay.
+
+## Incentive infrastructure (post&#8209;Fil+)
+
+- **[Solstice Watchtower](https://github.com/fidlabs/solstice-watchtower)** — design
+  notes in `DESIGN.md`, and how each FIP&#8209;0118 action is observed on chain in
+  `OBSERVABILITY.md`. Live at [watchtower.fidl.tech](https://watchtower.fidl.tech).
+- **[Solstice Cranker](https://github.com/fidlabs/solstice-cranker)** — the
+  automation keeping Solstice's quarterly on-chain steps on schedule.
+- **[Filecoin Attestation Service](https://github.com/fidlabs/filecoin-attestation-service)** —
+  on-chain attestations supporting the service-reward eligibility layer.
+- **FIP&#8209;0118 background** — the originating proposal:
+  [filecoin-project/FIPs Discussion #1249](https://github.com/filecoin-project/FIPs/discussions/1249).
+
+## Dashboards &amp; the data commons
+
+- **[Filecoin Tempo](https://github.com/fidlabs/filecoin-tempo)** — dashboards for
+  dataset lifecycle transparency.
+- **[TOADS specification](https://github.com/fidlabs/data-prep-standard)** — how to
+  prepare a publicly-accessible dataset.
+- **[Commons Directory](https://toads.directory)** — the public directory of
+  TOADS-prepared datasets.
+
+## Filecoin Plus tooling (legacy)
+
+- **[Compliance Data Platform docs](https://cdp.allocator.tech/docs)** &middot;
+  [repository](https://github.com/fidlabs/compliance-data-platform) &middot;
+  [architecture](https://github.com/fidlabs/compliance-data-platform/blob/documentation-draft/ARCHITECTURE.md)
+- **[Gitcoin Passport KYC portal](https://github.com/fidlabs/filplus-kyc-portal)**
+- **[filecoin-plus-webapp-next](https://github.com/fidlabs/filecoin-plus-webapp-next)** —
+  the Fil+ compliance dashboard frontend.
+- **[tracer](https://github.com/fidlabs/tracer)** — dev infrastructure and
+  transformers for taking insights from Filecoin traces.
+
+<p class="badge-note">Full source for everything above lives at <a href="https://github.com/fidlabs" target="_blank" rel="noopener">github.com/fidlabs</a>.</p>

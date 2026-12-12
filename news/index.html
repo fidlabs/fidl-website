@@ -1,0 +1,42 @@
+---
+layout: default
+title: News
+description: "Updates from FIDL — current work first, Filecoin Plus-era archive at the bottom."
+permalink: /news/
+---
+<section class="hero" style="padding-bottom:0;">
+  <div class="wrap">
+    <span class="eyebrow">News</span>
+    <h1>Updates</h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:760px;">
+    <div class="news-list">
+      {% assign current = site.news | where_exp: "item", "item.era == nil" | sort: "date" | reverse %}
+      {% for item in current %}
+      <div class="news-item">
+        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        <span class="date">{{ item.date | date: "%b %Y" }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="archive-link">
+      <h2 style="font-size:1.1rem; color:var(--text-muted); font-weight:600; margin-bottom:12px;">Filecoin Plus era archive</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">
+        Earlier posts from when our public-facing work centered on Fil+/DataCap tooling. Kept for continuity, not current guidance.
+      </p>
+      <div class="news-list">
+        {% assign archived = site.news | where_exp: "item", "item.era != nil" | sort: "date" | reverse %}
+        {% for item in archived %}
+        <div class="news-item">
+          <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          <span class="date">{{ item.era }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

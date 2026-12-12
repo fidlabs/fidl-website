@@ -1,0 +1,102 @@
+---
+layout: default
+title: What We Do
+description: "FIDL builds the market infrastructure, QoS verification, and transparency tooling behind paid, verifiable storage on Filecoin."
+permalink: /what-we-do/
+---
+
+<section class="hero" style="padding-bottom:0;">
+  <div class="wrap">
+    <span class="eyebrow">What is FIDL?</span>
+    <h1>We build the systems that make storage on Filecoin accountable</h1>
+    <p class="lede">
+      Filecoin Incentive Design Labs (FIDL) designs and runs the market infrastructure,
+      quality-of-service verification, and transparency tooling that make paid,
+      verifiable storage work on Filecoin. Our work spans the full lifecycle: matching
+      clients to storage providers, proving the service was actually delivered, and
+      keeping the network's incentive layer &mdash; including its post&#8209;Filecoin&nbsp;Plus
+      reward system &mdash; honest and auditable.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:760px;">
+
+    <div class="pillar">
+      <div class="num">1</div>
+      <div>
+        <h3>Build the market</h3>
+        <p>
+          PoRep Market V2 is our on-chain deal-matching and settlement layer for paid
+          storage: it routes client demand to storage providers with verifiable
+          capacity, validates storage evidence, and settles every deal through
+          Filecoin Pay. The Filecoin Cold Storage Service (FCSS) is the product built
+          directly on top of it &mdash; enterprise off-site archival that any team can
+          onboard to with a coding agent or two shell scripts, no blockchain expertise
+          required.
+        </p>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <div class="pillar">
+      <div class="num">2</div>
+      <div>
+        <h3>Prove the service</h3>
+        <p>
+          A deal isn't worth much if nobody checks whether it's being honored. We run
+          an on-chain SLA registry, an SLI oracle that posts off-chain retrievability,
+          bandwidth, and latency measurements on-chain against those SLAs, and
+          HTTP retrieval tooling &mdash; free and metered &mdash; settled directly over
+          Filecoin Pay. That turns "storage happened" into "service quality is
+          observable," for any client who wants to check it.
+        </p>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <div class="pillar">
+      <div class="num">3</div>
+      <div>
+        <h3>Keep incentives honest</h3>
+        <p>
+          Filecoin Plus and DataCap allocation are being wound down in favor of
+          <a href="https://github.com/filecoin-project/FIPs/discussions/1249" target="_blank" rel="noopener">FIP&#8209;0118 ("Solstice")</a>,
+          which pays storage services directly out of a share of the block reward via
+          a Service Reward Actor. FIDL built and runs the public Solstice Watchtower
+          that reads what actually lands on chain and alerts when it doesn't, plus the
+          cranker automation that keeps Solstice's quarterly on-chain steps landing on
+          schedule.
+        </p>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <div class="pillar">
+      <div class="num">4</div>
+      <div>
+        <h3>Keep knowledge public</h3>
+        <p>
+          Filecoin isn't only a storage network for anyone willing to pay &mdash; it's
+          infrastructure for preserving public-interest information. FIDL maintains
+          TOADS (The Open Access Dataset Standard) and its public directory so
+          publicly-retrievable datasets on Filecoin and IPFS are easy to find and
+          verify, and builds Filecoin Tempo, dashboards for the full lifecycle of a
+          dataset stored on the network.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap center">
+    <div class="btn-row" style="justify-content:center;">
+      <a class="btn btn-primary" href="mailto:{{ site.contact.email }}">Talk to us</a>
+      <a class="btn btn-secondary" href="{{ '/products/' | relative_url }}">Explore products</a>
+      <a class="btn btn-secondary" href="{{ '/docs/' | relative_url }}">Read the docs</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+layout: default
+title: Home
+description: "FIDL builds the market infrastructure, quality-of-service verification, and transparency tooling that make paid, verifiable storage work on Filecoin."
+permalink: /
+---
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Filecoin Incentive Design Labs</span>
+    <h1>Making storage on Filecoin a real, accountable market</h1>
+    <p class="lede">
+      FIDL designs and runs the infrastructure that matches clients to storage providers,
+      proves on-chain that providers deliver the service they're paid for, and keeps
+      Filecoin's incentive layer — including its post&#8209;Filecoin&nbsp;Plus reward system —
+      transparent and auditable.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ '/tools/fcss/' | relative_url }}">Onboard data to Cold Storage</a>
+      <a class="btn btn-secondary" href="{{ '/what-we-do/' | relative_url }}">What we do</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Four things we build</h2>
+      <p>One engine, four surfaces: a storage market, a way to prove it's working, honest incentive infrastructure, and public tooling for the data commons.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <span class="tag">Market</span>
+        <h3>PoRep Market &amp; Cold Storage Service</h3>
+        <p>
+          PoRep&nbsp;Market&nbsp;V2 is the on-chain layer that matches client storage
+          requests to storage-provider capacity, validates storage evidence, and
+          settles deals via Filecoin&nbsp;Pay. The Filecoin Cold Storage Service (FCSS)
+          is the client-facing product built on top of it: enterprise-grade, cryptographically
+          verifiable off-site storage, onboarded in minutes with a coding agent or two scripts.
+        </p>
+        <div class="links">
+          <a href="{{ '/tools/fcss/' | relative_url }}">Onboard to FCSS</a>
+          <a href="https://github.com/fidlabs/porep-market" target="_blank" rel="noopener">PoRep Market repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Quality of service</span>
+        <h3>SLA &amp; retrieval verification</h3>
+        <p>
+          Storage without verifiable service quality is just a promise. We run an on-chain
+          SLA registry, an SLI oracle that puts off-chain retrievability, bandwidth, and
+          latency measurements on-chain, and paid/free retrieval tooling settled directly
+          over Filecoin&nbsp;Pay &mdash; so a client can check they're actually getting the
+          service they paid for, not just that bytes were once written.
+        </p>
+        <div class="links">
+          <a href="{{ '/products/#quality-of-service' | relative_url }}">How it works</a>
+          <a href="https://github.com/fidlabs/large-paid-retrievals" target="_blank" rel="noopener">Retrievals repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Incentives</span>
+        <h3>Solstice &amp; the post&#8209;Fil+ reward system</h3>
+        <p>
+          Filecoin Plus and DataCap are being wound down in favor of FIP&#8209;0118
+          ("Solstice"), a Service Reward Actor that pays storage services directly out
+          of the block reward. FIDL runs the public watchtower that monitors Solstice
+          on-chain, plus the automation that keeps its quarterly on-chain steps landing
+          on time.
+        </p>
+        <div class="links">
+          <a href="https://watchtower.fidl.tech" target="_blank" rel="noopener">Solstice Watchtower</a>
+          <a href="https://github.com/fidlabs/solstice-watchtower" target="_blank" rel="noopener">Watchtower repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Transparency</span>
+        <h3>Dashboards &amp; the data commons</h3>
+        <p>
+          Filecoin&nbsp;Tempo gives anyone visibility into the full lifecycle of a dataset
+          stored on Filecoin. TOADS (The Open Access Dataset Standard) and its directory
+          make public-interest datasets on Filecoin and IPFS easy to find, so storage
+          network transparency extends to the data itself, not just the chain.
+        </p>
+        <div class="links">
+          <a href="{{ '/products/#transparency' | relative_url }}">Dashboards &amp; commons</a>
+          <a href="https://toads.directory" target="_blank" rel="noopener">TOADS Directory</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout">
+      <h2>Have a large dataset that needs durable, verifiable storage?</h2>
+      <p>
+        We also run programs supporting non-profits, research institutions, and
+        organizations preserving humanity's most important information — talk to us
+        about fit before worrying about budget.
+      </p>
+      <a class="btn btn-primary" href="mailto:{{ site.contact.email }}">Get in touch</a>
+    </div>
+  </div>
+</section>

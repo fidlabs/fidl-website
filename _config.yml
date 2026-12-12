@@ -1,0 +1,53 @@
+title: Filecoin Incentive Design Labs
+description: >-
+  FIDL builds the market infrastructure, quality-of-service verification, and
+  transparency tooling that make paid, verifiable storage work on Filecoin.
+url: "https://www.fidl.tech"
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+collections:
+  news:
+    output: true
+    permalink: /news/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: "news"
+    values:
+      layout: "news-post"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+nav:
+  - title: Home
+    url: /
+  - title: What We Do
+    url: /what-we-do/
+  - title: Products
+    url: /products/
+  - title: Docs
+    url: /docs/
+  - title: News
+    url: /news/
+
+contact:
+  email: info@fidl.tech
+  github: https://github.com/fidlabs
+  linkedin: https://www.linkedin.com/company/fidlabs/
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
