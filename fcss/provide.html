@@ -1,0 +1,137 @@
+---
+layout: default
+title: Provide cold storage — FCSS
+description: "How storage providers join the Filecoin Cold Storage Service: register and pass KYC, publish offers on the PoRep Market, seal matched deals, and keep proof health visible."
+permalink: /fcss/provide/
+---
+
+<section class="hero" style="padding-bottom:16px;">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{ '/fcss/' | relative_url }}">Cold Storage</a> &rsaquo; Provide cold storage</div>
+    <span class="eyebrow">For storage providers</span>
+    <h1>Provide cold storage</h1>
+    <p class="lede">
+      FCSS deals are sealed PoRep deals, matched to your offers by the PoRep&nbsp;Market, so
+      you don't have to find clients yourself. You're paid in USDFC through
+      Filecoin&nbsp;Pay while you meet each deal's service levels.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ site.fcss.sp_app }}/">Register as a provider</a>
+      <a class="btn btn-secondary" href="{{ site.fcss.sp_app }}/directory">See the provider directory</a>
+    </div>
+    <p class="note" style="margin-top:14px;">Already registered? <a href="{{ site.fcss.sp_app }}/manage">Manage your listing</a> or check your <a href="{{ site.fcss.status_app }}/">proof health</a>.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left;">
+      <h2>Before you start</h2>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>A sealing cluster on mainnet</h3>
+        <p>A Curio consensus-mining setup with its storage market enabled, already proving reliably. FCSS runs on mainnet only.</p>
+      </div>
+      <div class="card">
+        <h3>Space for unsealed copies</h3>
+        <p>You serve retrievals from unsealed copies over HTTPS, and your retrievability, bandwidth and latency are measured against each deal's terms.</p>
+      </div>
+      <div class="card">
+        <h3>Bandwidth to download datasets</h3>
+        <p>Client datasets are often many TiB. You download the pieces from the client's bucket before sealing.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px;">New to running a cluster? Start with the <a href="https://docs.filecoin.io/storage-providers/agent-quickstart" target="_blank" rel="noopener">storage provider quickstart</a> and prove on Calibration first.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" style="text-align:left;">
+      <h2>The steps</h2>
+    </div>
+    <ol class="journey">
+      <li>
+        <div>
+          <h4>Register your organization and pass KYC</h4>
+          <p>Enter your organization, server locations, miner IDs, the client geographies you accept, and your service classes. Complete the identity check that is emailed to you. Once approved, you're listed in the public directory.</p>
+        </div>
+        <a class="app-chip sp" href="{{ site.fcss.sp_app }}/">SP registration</a>
+      </li>
+      <li>
+        <div>
+          <h4>Create a controller wallet</h4>
+          <p>Create a separate delegated wallet and add it as a control address on each miner you'll use. Don't use the owner or worker wallet. The market checks control-address status before it accepts commands for your miner.</p>
+        </div>
+        <span class="app-chip">Lotus</span>
+      </li>
+      <li>
+        <div>
+          <h4>Register your miners and publish offers</h4>
+          <p>Register each miner with its FCSS capacity and payee address. Then publish an offer: deal size, duration, minimum price per TiB per month, and the service levels you guarantee.</p>
+        </div>
+        <a class="app-chip cli" href="{{ site.fcss.cli }}">PoRep Market CLI</a>
+      </li>
+      <li>
+        <div>
+          <h4>Onboard matched deals</h4>
+          <p>The market matches client deals to your offers automatically. List the accepted deals, then download, seal and claim each one with <code>sp onboard-data</code>.</p>
+        </div>
+        <a class="app-chip cli" href="{{ site.fcss.cli }}">PoRep Market CLI</a>
+      </li>
+      <li>
+        <div>
+          <h4>Serve retrievals and keep proving</h4>
+          <p>Serve every piece from <code>https://&lt;your-domain&gt;/piece/&lt;pieceCid&gt;</code>. Your service levels are recorded on chain and decide what you're paid.</p>
+        </div>
+        <span class="app-chip">Curio</span>
+      </li>
+      <li>
+        <div>
+          <h4>Watch your deals and proof health</h4>
+          <p>The status dashboard shows your deals, piece progress and WindowPoSt health for each miner, in public. Sign in with your provider key to see your earnings.</p>
+        </div>
+        <a class="app-chip status" href="{{ site.fcss.status_app }}/">Status &rarr; Providers</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Commands</span>
+        <h3>The CLI in brief</h3>
+<pre style="background:#0d0d14;border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:0.82rem;margin:10px 0 0;"><code>git clone {{ site.fcss.cli }}
+cd filecoin-porep-market-tooling
+python3 -m pip install -r requirements.txt
+cp .env.mainnet .env &amp;&amp; chmod 600 .env
+
+python3 porep_tooling_cli.py sp register-sp &lt;f0-miner&gt; \
+  --available-capacity &lt;cap&gt; --payee-address &lt;addr&gt;
+python3 porep_tooling_cli.py sp register-offer --help
+python3 porep_tooling_cli.py sp get-deals ACCEPTED
+python3 porep_tooling_cli.py sp onboard-data &lt;deal-id&gt; \
+  --output-dir /mnt/fcss --port 443 --claim-allocations curio</code></pre>
+        <div class="links">
+          <a href="https://docs.filecoin.io/storage-providers/agent-quickstart#path-d" target="_blank" rel="noopener">Full provider guide (Path&nbsp;D)</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Help</span>
+        <h3>Questions before you register?</h3>
+        <p>
+          Ask in <code>#fil-sp-help</code> on the Filecoin Slack, which covers Filecoin
+          Onchain Cloud including FCSS, or email us. See how clients experience the
+          service on the <a href="{{ '/fcss/store/' | relative_url }}">store a dataset</a> page.
+        </p>
+        <div class="links">
+          <a href="mailto:{{ site.contact.email }}?subject=FCSS%20provider">Email FIDL</a>
+          <a href="https://github.com/fidlabs/porep-market" target="_blank" rel="noopener">PoRep Market contracts</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

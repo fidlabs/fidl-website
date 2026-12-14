@@ -10,8 +10,9 @@ permalink: /products/
     <span class="eyebrow">Products &amp; tools</span>
     <h1>What we build and run, today</h1>
     <p class="lede">
-      Everything below is live code, maintained in the open. Start with FCSS if you
-      want to store data; browse the rest if you're building on the same
+      Everything below is live code, maintained in the open. Start with
+      <a href="{{ '/fcss/' | relative_url }}">Filecoin Cold Storage</a> if you want to
+      store data or provide storage; browse the rest if you're building on the same
       infrastructure or want to verify how it works.
     </p>
   </div>
@@ -39,14 +40,16 @@ permalink: /products/
       <div class="card">
         <h3>Filecoin Cold Storage Service (FCSS)</h3>
         <p>
-          The client-facing product built on PoRep Market V2: cryptographically
-          verifiable, off-site preservation for enterprise datasets, with retrievability,
-          bandwidth, latency, and duration terms you set yourself. Onboard with a coding
-          agent or two scripts &mdash; no blockchain experience required.
+          The service built on PoRep Market V2: off-site preservation for datasets of
+          1&nbsp;TiB and up, as two sealed copies with independent providers who are paid
+          only while they meet the deal's terms. Three apps: one for clients, one for
+          provider registration, and a public status dashboard.
         </p>
         <div class="links">
-          <a href="{{ '/tools/fcss/' | relative_url }}">Onboarding guide</a>
-          <a href="https://github.com/fidlabs/agent-skills" target="_blank" rel="noopener">Agent skill</a>
+          <a href="{{ '/fcss/' | relative_url }}">FCSS overview</a>
+          <a href="{{ site.fcss.client_app }}">Client app</a>
+          <a href="{{ site.fcss.sp_app }}">Provider registration</a>
+          <a href="{{ site.fcss.status_app }}/datasets">Status dashboard</a>
         </div>
       </div>
     </div>
@@ -177,8 +180,8 @@ permalink: /products/
         <h3>Allocator &amp; Governance Portals</h3>
         <p>Day-to-day DataCap allocation management, applications, refreshes, and RKH workflows.</p>
         <div class="links">
-          <a href="http://allocator.tech" target="_blank" rel="noopener">Allocator Portal</a>
-          <a href="https://apply.allocator.tech" target="_blank" rel="noopener">Governance Portal</a>
+          <a href="https://github.com/fidlabs/rkh-frontend" target="_blank" rel="noopener">Governance portal repo</a>
+          <a href="https://github.com/fidlabs/Allocator-Governance" target="_blank" rel="noopener">Allocator governance</a>
         </div>
       </div>
       <div class="card">

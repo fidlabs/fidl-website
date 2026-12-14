@@ -337,3 +337,89 @@ footer .foot-icons { display: flex; gap: 10px; }
 .center { text-align: center; }
 .mt-0 { margin-top: 0; }
 hr.sep { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+/* ---------- FCSS hub: audience lanes, journey, app chips ---------- */
+.lane {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+}
+.lane .who {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 6px;
+}
+.lane h3 { margin: 0 0 10px; font-size: 1.25rem; }
+.lane p { color: var(--text-soft); margin: 0 0 18px; flex-grow: 1; }
+.lane .btn { align-self: flex-start; }
+.lane .sub { margin-top: 12px; font-size: 0.9rem; }
+.lane .sub a { color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px; }
+.lane .sub a:hover { color: var(--text); }
+
+.journey { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.journey li {
+  counter-increment: step;
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.journey li:last-child { border-bottom: 1px solid var(--border); }
+.journey li::before {
+  content: counter(step);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 0.9rem;
+  border: 1px solid var(--border);
+  color: var(--accent-blue);
+  background: var(--bg-raised);
+}
+.journey h4 { margin: 4px 0 4px; font-size: 1.02rem; }
+.journey p { margin: 0; color: var(--text-soft); font-size: 0.95rem; }
+.journey .actor { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.app-chip {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  background: var(--bg-raised);
+  margin-top: 4px;
+}
+a.app-chip:hover { color: var(--text); border-color: var(--accent-blue); }
+.app-chip.client { border-color: rgba(58, 166, 255, 0.45); }
+.app-chip.sp { border-color: rgba(124, 77, 255, 0.55); }
+.app-chip.status { border-color: rgba(52, 211, 153, 0.5); }
+.app-chip.cli { border-style: dashed; }
+
+@media (max-width: 760px) {
+  .journey li { grid-template-columns: 40px 1fr; }
+  .journey li .app-chip { grid-column: 2; justify-self: start; }
+}
+
+.path-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) { .path-tabs { grid-template-columns: 1fr; } }
+.path-tabs .card h3 { display: flex; align-items: center; gap: 10px; }
+.path-tabs .card .rec { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-grad); color: #fff; font-weight: 600; }
+.path-tabs pre {
+  background: #0d0d14; border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-size: 0.82rem; margin: 12px 0 0;
+}
+.crumbs { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
+.crumbs a { color: var(--text-soft); }
+.note { font-size: 0.9rem; color: var(--text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* Let grid children shrink so wide code blocks scroll inside their card instead of widening the page. */
+.grid > *, .path-tabs > *, .journey li > div { min-width: 0; }

@@ -1,0 +1,200 @@
+---
+layout: default
+title: Filecoin Cold Storage Service
+description: "FCSS stores datasets of 1 TiB and up as two sealed, verifiable copies with independent Filecoin storage providers. Store a dataset, become a provider, or check the status of every deal."
+permalink: /fcss/
+---
+
+<section class="hero" style="padding-bottom:24px;">
+  <div class="wrap">
+    <span class="eyebrow">Filecoin Cold Storage Service (FCSS)</span>
+    <h1>Long-term storage you can check, from one place</h1>
+    <p class="lede">
+      FCSS keeps datasets of 1&nbsp;TiB and up as two sealed copies with two independent
+      storage providers. Providers prove on chain that they still hold the data, and they
+      are paid only while they meet the deal's terms. FIDL runs the service on the
+      PoRep&nbsp;Market. Pick your role to get started.
+    </p>
+  </div>
+</section>
+
+<section class="tight" aria-labelledby="lanes-h">
+  <div class="wrap">
+    <h2 id="lanes-h" class="sr-only">Choose your role</h2>
+    <div class="grid cols-3">
+
+      <div class="lane">
+        <span class="who">I have data to store</span>
+        <h3>Store a dataset</h3>
+        <p>
+          Sign up, prepare your dataset, approve the quote from your wallet, then follow
+          your deals and storage proofs for the whole term. You can use the web app,
+          an AI agent, or the CLI.
+        </p>
+        <a class="btn btn-primary" href="{{ '/fcss/store/' | relative_url }}">How storing works</a>
+        <div class="sub">
+          Ready now? <a href="{{ site.fcss.client_app }}/signup">Create an account</a>
+          &middot; <a href="{{ site.fcss.client_app }}/login">Log in</a>
+          &middot; <a href="{{ site.fcss.client_app }}/#pricing">Pricing</a>
+        </div>
+      </div>
+
+      <div class="lane">
+        <span class="who">I run a storage provider</span>
+        <h3>Provide cold storage</h3>
+        <p>
+          Register your organization and miner IDs, pass KYC, and get listed in the
+          public provider directory. Then publish offers on the PoRep&nbsp;Market and
+          take FCSS deals.
+        </p>
+        <a class="btn btn-primary" href="{{ '/fcss/provide/' | relative_url }}">How providing works</a>
+        <div class="sub">
+          Ready now? <a href="{{ site.fcss.sp_app }}/">Register</a>
+          &middot; <a href="{{ site.fcss.sp_app }}/directory">Provider directory</a>
+          &middot; <a href="{{ site.fcss.sp_app }}/manage">Manage a listing</a>
+        </div>
+      </div>
+
+      <div class="lane">
+        <span class="who">I want to see what's happening</span>
+        <h3>Check status</h3>
+        <p>
+          The public status dashboard shows every FCSS deal, every dataset and both of
+          its copies, and each provider's proof-of-storage health. No account
+          needed.
+        </p>
+        <a class="btn btn-secondary" href="{{ site.fcss.status_app }}/datasets">Open the status dashboard</a>
+        <div class="sub">
+          Views: <a href="{{ site.fcss.status_app }}/datasets">Datasets</a>
+          &middot; <a href="{{ site.fcss.status_app }}/deals">Deals</a>
+          &middot; <a href="{{ site.fcss.status_app }}/">Providers</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="journey-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="journey-h">How a dataset moves through FCSS</h2>
+      <p>One flow, three apps. Each step names the app where it happens, so you always know where to go next.</p>
+    </div>
+
+    <ol class="journey">
+      <li>
+        <div>
+          <span class="actor">Provider &middot; once</span>
+          <h4>Register and pass KYC</h4>
+          <p>The provider registers its organization, miner IDs, locations and service classes, and completes identity verification. It's then listed in the public directory.</p>
+        </div>
+        <a class="app-chip sp" href="{{ site.fcss.sp_app }}/">SP registration</a>
+      </li>
+      <li>
+        <div>
+          <span class="actor">Provider &middot; once</span>
+          <h4>Publish offers on the PoRep Market</h4>
+          <p>The provider publishes its price and the service levels it commits to: retrievability, bandwidth, latency and indexing.</p>
+        </div>
+        <a class="app-chip cli" href="{{ site.fcss.cli }}">PoRep Market CLI</a>
+      </li>
+      <li>
+        <div>
+          <span class="actor">Client &middot; once</span>
+          <h4>Create an account and verify identity</h4>
+          <p>The client signs up, verifies their email, completes identity verification and connects a wallet.</p>
+        </div>
+        <a class="app-chip client" href="{{ site.fcss.client_app }}/signup">Client app</a>
+      </li>
+      <li>
+        <div>
+          <span class="actor">Client &middot; per dataset</span>
+          <h4>Prepare the dataset</h4>
+          <p>The data is packed into CAR files and uploaded to a bucket the client controls, with a manifest that lists every piece. A script or an AI agent can do this for you.</p>
+        </div>
+        <a class="app-chip client" href="{{ site.fcss.client_app }}/AGENT_PROMPT.md">Preparation guide</a>
+      </li>
+      <li>
+        <div>
+          <span class="actor">Client &middot; per dataset</span>
+          <h4>Review the quote and approve two deals</h4>
+          <p>The client sees the size and price of the storage term, then signs each transaction in their own wallet. FCSS always places two copies with two different provider organizations.</p>
+        </div>
+        <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client dashboard</a>
+      </li>
+      <li>
+        <div>
+          <span class="actor">Automatic</span>
+          <h4>Match, seal and prove</h4>
+          <p>The market matches each deal to a provider offer that meets its terms. The provider downloads the pieces, seals them and starts proving. The deal becomes active and payment starts through Filecoin&nbsp;Pay.</p>
+        </div>
+        <a class="app-chip status" href="{{ site.fcss.status_app }}/deals">Deals view</a>
+      </li>
+      <li>
+        <div>
+          <span class="actor">Everyone &middot; ongoing</span>
+          <h4>Watch the evidence</h4>
+          <p>The client follows their own deals in the client dashboard. Anyone can see every dataset's copies and each provider's proof health in the public status dashboard.</p>
+        </div>
+        <a class="app-chip status" href="{{ site.fcss.status_app }}/datasets">Status dashboard</a>
+      </li>
+      <li>
+        <div>
+          <span class="actor">Client &middot; if needed</span>
+          <h4>Repair</h4>
+          <p>If a provider stops delivering, the client triggers a repair and the copy is moved to a new provider. Once triggered, it runs automatically.</p>
+        </div>
+        <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client dashboard</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Pricing</span>
+        <h3>One storage price per TiB per month</h3>
+        <p>
+          Archive and Backup tiers share one storage price, with a 6-month minimum term.
+          One full-dataset retrieval a year is included, and storage proofs and heartbeat
+          checks are never billed. Current prices are always in the client app.
+        </p>
+        <div class="links">
+          <a href="{{ site.fcss.client_app }}/#pricing">Current pricing</a>
+          <a href="{{ site.fcss.client_app }}/archive">Archive tier</a>
+          <a href="{{ site.fcss.client_app }}/backup">Backup tier</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Under the hood</span>
+        <h3>Built on open contracts and tools</h3>
+        <p>
+          Deals are matched and settled by PoRep&nbsp;Market contracts on Filecoin mainnet.
+          Service levels are recorded on chain by an oracle. All of it is open source, and
+          FCSS is documented as part of Filecoin Onchain Cloud.
+        </p>
+        <div class="links">
+          <a href="{{ site.fcss.docs }}" target="_blank" rel="noopener">FCSS docs</a>
+          <a href="https://github.com/fidlabs/porep-market" target="_blank" rel="noopener">PoRep Market</a>
+          <a href="{{ '/products/#market' | relative_url }}">All FIDL products</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout">
+      <h2>Preserving data in the public interest?</h2>
+      <p>
+        We support non-profits, research institutions and public datasets. Talk to us
+        about fit before you worry about budget.
+      </p>
+      <a class="btn btn-primary" href="mailto:{{ site.contact.email }}?subject=FCSS">Get in touch</a>
+    </div>
+  </div>
+</section>

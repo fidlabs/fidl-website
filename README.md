@@ -18,19 +18,31 @@ preserved under News → "Filecoin Plus era archive" rather than deleted.
   of the main feed).
 - `index.html`, `what-we-do.html`, `products.html`, `docs.md`, `news/index.html`
   — the main pages.
-- `tools/fcss/` — the Filecoin Cold Storage Service onboarding guide, plus the
-  real onboarding scripts (`prepare-filecoin-dataset.sh`,
-  `propose-filecoin-deal.sh`, `AGENT_PROMPT.md`) copied from
-  [fidlabs/agent-skills](https://github.com/fidlabs/agent-skills), so the
-  `curl https://www.fidl.tech/tools/fcss/...` commands in the guide actually
-  resolve once this site is live (they 404'd on the old site).
+- `fcss/` — the Filecoin Cold Storage Service hub (`/fcss/`) and the two
+  journeys, `/fcss/store/` (clients) and `/fcss/provide/` (storage providers).
+  They hand off to the three FCSS apps, whose URLs are set once under `fcss:`
+  in `_config.yml`.
+- `tools/fcss/` — legacy URLs only: `index.html` redirects to `/fcss/store/`,
+  and `AGENT_PROMPT.md` tells agents to use the client app's copy.
 - `assets/` — CSS and the FIDL logo/favicon (pulled from the previous site).
 
-**Keeping onboarding scripts in sync:** the two shell scripts and the agent
-prompt are copied from `fidlabs/agent-skills/fcss-client/`, not symlinked —
-when that skill changes, re-copy `prepare-filecoin-dataset.sh`,
-`propose-filecoin-deal.sh`, and `SKILL.md` (→ `AGENT_PROMPT.md`) into
-`tools/fcss/` here.
+**FCSS scripts and agent prompt:** this site does not host copies. The client
+app (`clients.fcss.fidl.tech`) serves `AGENT_PROMPT.md`,
+`prepare-filecoin-dataset.sh` and `propose-filecoin-deal.sh`, pinned to the
+tooling revision it supports, and every page here links there. Don't add copies
+back: they drift, and an older copy of the prompt auto-confirmed transactions.
+
+## How the FCSS apps fit together
+
+| Role | Where they start | Where they go next |
+| --- | --- | --- |
+| Client | `/fcss/store/` | Client app: sign up, quote, approve deals, dashboard, repair |
+| Storage provider | `/fcss/provide/` | SP registration and directory, then the PoRep Market CLI |
+| Anyone | `/fcss/` | Status dashboard: datasets, deals, provider proof health |
+
+The apps are separate deployments with their own backends, so they stay on
+their own subdomains. This site is the front door that links them into one
+flow.
 
 ## Preview locally
 

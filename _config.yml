@@ -33,6 +33,8 @@ defaults:
 nav:
   - title: Home
     url: /
+  - title: Cold Storage
+    url: /fcss/
   - title: What We Do
     url: /what-we-do/
   - title: Products
@@ -41,6 +43,15 @@ nav:
     url: /docs/
   - title: News
     url: /news/
+
+# The three FCSS apps. Defined once here so every page links to the same place.
+fcss:
+  client_app: https://clients.fcss.fidl.tech
+  sp_app: https://peertopool.fidl.tech
+  status_app: https://status.fcss.fidl.tech
+  docs: https://docs.filecoin.io/build/filecoin-onchain-cloud/fcss
+  cli: https://github.com/fidlabs/filecoin-porep-market-tooling
+  agent_skill: https://github.com/fidlabs/agent-skills/tree/main/fcss-client
 
 contact:
   email: info@fidl.tech

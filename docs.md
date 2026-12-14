@@ -10,8 +10,13 @@ permalink: /docs/
 
 - **[PoRep Market V2](https://github.com/fidlabs/porep-market)** — contracts, deal
   lifecycle, and deployment addresses for the deal-matching and settlement layer.
-- **[Filecoin Cold Storage Service onboarding]({{ '/tools/fcss/' | relative_url }})** — the
-  client-facing onboarding guide, agent prompt, and scripts.
+- **[Filecoin Cold Storage Service]({{ '/fcss/' | relative_url }})** — how FCSS works end to
+  end, with guides to [store a dataset]({{ '/fcss/store/' | relative_url }}) and
+  [provide cold storage]({{ '/fcss/provide/' | relative_url }}).
+- **[FCSS on docs.filecoin.io]({{ site.fcss.docs }})** — the reference documentation,
+  as part of Filecoin Onchain Cloud.
+- **[FCSS agent prompt]({{ site.fcss.client_app }}/AGENT_PROMPT.md)** — the instructions
+  to give an AI agent; kept in the client app next to the scripts it uses.
 - **[filecoin-porep-market-tooling](https://github.com/fidlabs/filecoin-porep-market-tooling)** —
   Python CLI for interacting with PoRep Market contracts directly.
 - **[Agent Skills](https://github.com/fidlabs/agent-skills)** — the `fcss-client`
@@ -52,8 +57,7 @@ permalink: /docs/
 ## Filecoin Plus tooling (legacy)
 
 - **[Compliance Data Platform docs](https://cdp.allocator.tech/docs)** &middot;
-  [repository](https://github.com/fidlabs/compliance-data-platform) &middot;
-  [architecture](https://github.com/fidlabs/compliance-data-platform/blob/documentation-draft/ARCHITECTURE.md)
+  [repository](https://github.com/fidlabs/compliance-data-platform)
 - **[Gitcoin Passport KYC portal](https://github.com/fidlabs/filplus-kyc-portal)**
 - **[filecoin-plus-webapp-next](https://github.com/fidlabs/filecoin-plus-webapp-next)** —
   the Fil+ compliance dashboard frontend.

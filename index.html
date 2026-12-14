@@ -16,9 +16,13 @@ permalink: /
       transparent and auditable.
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="{{ '/tools/fcss/' | relative_url }}">Onboard data to Cold Storage</a>
-      <a class="btn btn-secondary" href="{{ '/what-we-do/' | relative_url }}">What we do</a>
+      <a class="btn btn-primary" href="{{ '/fcss/store/' | relative_url }}">Store a dataset</a>
+      <a class="btn btn-secondary" href="{{ '/fcss/provide/' | relative_url }}">Become a storage provider</a>
     </div>
+    <p class="note" style="margin-top:14px;">
+      Following a deal? <a href="{{ site.fcss.status_app }}/datasets">Open the FCSS status dashboard</a>
+      &middot; <a href="{{ '/what-we-do/' | relative_url }}">What we do</a>
+    </p>
   </div>
 </section>
 
@@ -37,11 +41,13 @@ permalink: /
           PoRep&nbsp;Market&nbsp;V2 is the on-chain layer that matches client storage
           requests to storage-provider capacity, validates storage evidence, and
           settles deals via Filecoin&nbsp;Pay. The Filecoin Cold Storage Service (FCSS)
-          is the client-facing product built on top of it: enterprise-grade, cryptographically
-          verifiable off-site storage, onboarded in minutes with a coding agent or two scripts.
+          is the service built on top of it: datasets of 1&nbsp;TiB and up, kept as two sealed,
+          verifiable copies with independent providers, with a client app, a provider
+          registry and a public status dashboard.
         </p>
         <div class="links">
-          <a href="{{ '/tools/fcss/' | relative_url }}">Onboard to FCSS</a>
+          <a href="{{ '/fcss/' | relative_url }}">Filecoin Cold Storage</a>
+          <a href="{{ site.fcss.status_app }}/datasets">Live status</a>
           <a href="https://github.com/fidlabs/porep-market" target="_blank" rel="noopener">PoRep Market repo</a>
         </div>
       </div>

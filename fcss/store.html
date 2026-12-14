@@ -1,0 +1,180 @@
+---
+layout: default
+title: Store a dataset — FCSS
+description: "How to store a dataset of 1 TiB or more with the Filecoin Cold Storage Service: create an account, prepare the data, approve two deals, and follow the evidence."
+permalink: /fcss/store/
+---
+
+<section class="hero" style="padding-bottom:16px;">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{ '/fcss/' | relative_url }}">Cold Storage</a> &rsaquo; Store a dataset</div>
+    <span class="eyebrow">For clients</span>
+    <h1>Store a dataset</h1>
+    <p class="lede">
+      Your dataset is stored as two sealed copies with two independent storage providers,
+      for a term you choose (6 months minimum). Your account in the client app is where you
+      get a quote, approve the deals and follow them afterwards. The
+      data preparation can happen however you prefer.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ site.fcss.client_app }}/signup">Create an account</a>
+      <a class="btn btn-secondary" href="{{ site.fcss.client_app }}/#pricing">See pricing</a>
+    </div>
+    <p class="note" style="margin-top:14px;">Already a client? <a href="{{ site.fcss.client_app }}/login">Log in to your dashboard</a>.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left;">
+      <h2>Before you start</h2>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>A dataset of 1&nbsp;TiB or more</h3>
+        <p>Static data you need to keep for the long term: research data, media archives, backups.</p>
+      </div>
+      <div class="card">
+        <h3>A bucket you control</h3>
+        <p>AWS S3, Cloudflare R2, Google Cloud Storage or another S3-compatible service. Providers download the prepared pieces from it over HTTPS.</p>
+      </div>
+      <div class="card">
+        <h3>A wallet with FIL and USDFC</h3>
+        <p>FIL pays network fees and USDFC pays for storage. You sign every transaction yourself; FCSS never holds your keys.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px;">FCSS runs on Filecoin mainnet. Approving a deal spends real FIL and USDFC.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" style="text-align:left;">
+      <h2>The steps</h2>
+    </div>
+    <ol class="journey">
+      <li>
+        <div>
+          <h4>Create an account and verify your identity</h4>
+          <p>Sign up, confirm your email, complete identity verification and connect the wallet you'll pay from.</p>
+        </div>
+        <a class="app-chip client" href="{{ site.fcss.client_app }}/signup">Client app &rarr; Sign up</a>
+      </li>
+      <li>
+        <div>
+          <h4>Prepare your dataset</h4>
+          <p>Pack the files into CAR files, upload them to your bucket, and publish a manifest. You'll get a manifest URL. There are three ways to do this; see <a href="#prepare">below</a>.</p>
+        </div>
+        <span class="app-chip">Your machine</span>
+      </li>
+      <li>
+        <div>
+          <h4>Choose a tier and get a quote</h4>
+          <p>In your dashboard, pick Archive or Backup, paste the manifest URL and choose the term. The quote checks live provider offers and shows the full cost before anything is signed.</p>
+        </div>
+        <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client app &rarr; Dashboard</a>
+      </li>
+      <li>
+        <div>
+          <h4>Approve two deals from your wallet</h4>
+          <p>Each copy is a separate deal with a different provider organization. You approve each transaction in your own wallet.</p>
+        </div>
+        <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client app &rarr; Dashboard</a>
+      </li>
+      <li>
+        <div>
+          <h4>Providers seal and prove</h4>
+          <p>The market matches each deal to a provider. The provider downloads your pieces, seals them and starts proving. A deal counts as stored only once it shows <strong>Active</strong>.</p>
+        </div>
+        <span class="app-chip">Automatic</span>
+      </li>
+      <li>
+        <div>
+          <h4>Follow the evidence, and repair if needed</h4>
+          <p>Your dashboard shows each deal's state and storage proofs for the whole term. The public status dashboard shows the same deals next to each provider's proof health. If a provider stops delivering, trigger a repair from your dashboard and the copy moves to a new provider.</p>
+        </div>
+        <a class="app-chip status" href="{{ site.fcss.status_app }}/datasets">Status &rarr; Datasets</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="prepare" class="tight">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left;">
+      <h2>Three ways to prepare and propose</h2>
+      <p style="margin:0;">All three start from the same account and quote. They differ only in who runs the commands.</p>
+    </div>
+    <div class="path-tabs">
+      <div class="card">
+        <h3>Web app <span class="rec">Easiest</span></h3>
+        <p>
+          The dashboard checks that your dataset is ready, guides you through preparation,
+          then proposes and funds the deals from your browser wallet.
+        </p>
+        <div class="links"><a href="{{ site.fcss.client_app }}/signup">Start in the client app</a></div>
+      </div>
+      <div class="card">
+        <h3>AI agent</h3>
+        <p>
+          Open a coding agent (Claude, Codex, Cursor and others) and say:
+        </p>
+<pre><code>Use {{ site.fcss.client_app }}/AGENT_PROMPT.md
+and onboard my data to Filecoin cold storage.</code></pre>
+        <p style="margin-top:12px;">
+          The agent prepares the data, takes the price from your dashboard quote, and stops for
+          your approval before every transaction. It never asks for private keys or cloud
+          credentials.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Scripts</h3>
+        <p>Download the two scripts. Each one prints its own help.</p>
+<pre><code>curl -fsSLO {{ site.fcss.client_app }}/prepare-filecoin-dataset.sh
+curl -fsSLO {{ site.fcss.client_app }}/propose-filecoin-deal.sh
+chmod +x *.sh
+./prepare-filecoin-dataset.sh --help
+./propose-filecoin-deal.sh setup</code></pre>
+        <p style="margin-top:12px;">
+          <code>preview</code> shows terms and cost without touching the chain. The launcher
+          always asks before it sends a transaction.
+        </p>
+        <div class="links">
+          <a href="{{ site.fcss.cli }}" target="_blank" rel="noopener">PoRep Market CLI</a>
+          <a href="{{ site.fcss.docs }}" target="_blank" rel="noopener">Full docs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Retrieval</span>
+        <h3>Getting your data back</h3>
+        <p>
+          Providers serve each piece over HTTP from an unsealed copy. One full-dataset
+          retrieval a year is included in your plan; further retrievals are billed per TiB.
+        </p>
+        <div class="links">
+          <a href="https://github.com/fidlabs/large-paid-retrievals#for-dataset-consumers" target="_blank" rel="noopener">Retrieval client</a>
+          <a href="{{ site.fcss.client_app }}/#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Next</span>
+        <h3>See who would store your data</h3>
+        <p>
+          Every FCSS provider is identity-verified and listed with its locations and service
+          classes. Their proof health is public.
+        </p>
+        <div class="links">
+          <a href="{{ site.fcss.sp_app }}/directory">Provider directory</a>
+          <a href="{{ site.fcss.status_app }}/">Provider proof health</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
