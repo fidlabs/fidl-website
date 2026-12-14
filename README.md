@@ -46,12 +46,32 @@ flow.
 
 ## Preview locally
 
+macOS ships Ruby 2.6, which is too old for this Gemfile (`github-pages` pulls
+in `ffi`, which needs Ruby >= 3.0) — `bundle install` fails on system Ruby
+with an `ffi-... requires ruby version >= 3.0` error. Two ways around it:
+
+**Docker (no local Ruby needed):**
+
 ```bash
+docker run --rm -it \
+  -v "$PWD":/srv/jekyll \
+  -p 4000:4000 \
+  jekyll/jekyll:latest \
+  bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0"
+```
+
+**Native, with a real Ruby (Homebrew):**
+
+```bash
+brew install ruby
+echo 'export PATH="/opt/homebrew/opt/ruby/bin:$PATH"' >> ~/.zshrc   # Apple Silicon; use /usr/local on Intel
+exec zsh   # reload the shell, or open a new terminal
+ruby -v    # confirm it's now 3.x, not the system 2.6.10
 bundle install
 bundle exec jekyll serve
 ```
 
-Then open `http://localhost:4000`.
+Either way, open `http://localhost:4000` once it's serving.
 
 ## Deploying
 
