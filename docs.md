@@ -20,7 +20,9 @@ permalink: /docs/
 - **[filecoin-porep-market-tooling](https://github.com/fidlabs/filecoin-porep-market-tooling)** —
   Python CLI for interacting with PoRep Market contracts directly.
 - **[Agent Skills](https://github.com/fidlabs/agent-skills)** — the `fcss-client`
-  Claude Code skill that drives the agent-based onboarding flow end to end.
+  skill, the upstream preparation and provider-handoff reference. To onboard with an
+  agent, use the [FCSS agent prompt]({{ site.fcss.client_app }}/AGENT_PROMPT.md), which
+  adds the FCSS safety rules on top of it.
 
 ## Quality-of-service verification
 

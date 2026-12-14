@@ -76,7 +76,7 @@ permalink: /fcss/provide/
       <li>
         <div>
           <h4>Onboard matched deals</h4>
-          <p>The market matches client deals to your offers automatically. List the accepted deals, then download, seal and claim each one with <code>sp onboard-data</code>.</p>
+          <p>The market matches client deals to your offers automatically. List the deals matched to you, then download and seal each one with the CLI.</p>
         </div>
         <a class="app-chip cli" href="{{ site.fcss.cli }}">PoRep Market CLI</a>
       </li>
@@ -103,21 +103,17 @@ permalink: /fcss/provide/
     <div class="grid">
       <div class="card">
         <span class="tag">Commands</span>
-        <h3>The CLI in brief</h3>
-<pre style="background:#0d0d14;border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:0.82rem;margin:10px 0 0;"><code>git clone {{ site.fcss.cli }}
-cd filecoin-porep-market-tooling
-python3 -m pip install -r requirements.txt
-cp .env.mainnet .env &amp;&amp; chmod 600 .env
-
-python3 porep_tooling_cli.py sp register-sp &lt;f0-miner&gt; \
-  --available-capacity &lt;cap&gt; --payee-address &lt;addr&gt;
-python3 porep_tooling_cli.py sp register-offer --help
-python3 porep_tooling_cli.py sp get-deals ACCEPTED
-python3 porep_tooling_cli.py sp onboard-data &lt;deal-id&gt; \
-  --output-dir /mnt/fcss --port 443 --claim-allocations curio</code></pre>
+        <h3>The full provider guide</h3>
+        <p>
+          The exact commands for registering miners, publishing offers and onboarding deals
+          change with the PoRep&nbsp;Market CLI, so we don't copy them here. Follow the
+          maintained guide, and run any command with <code>--help</code> to see its options.
+        </p>
         <div class="links">
-          <a href="https://docs.filecoin.io/storage-providers/agent-quickstart#path-d" target="_blank" rel="noopener">Full provider guide (Path&nbsp;D)</a>
+          <a href="https://docs.filecoin.io/storage-providers/agent-quickstart#path-d" target="_blank" rel="noopener">Provider guide (Path&nbsp;D)</a>
+          <a href="{{ site.fcss.cli }}" target="_blank" rel="noopener">PoRep Market CLI</a>
         </div>
+      </div>
       </div>
       <div class="card">
         <span class="tag">Help</span>
