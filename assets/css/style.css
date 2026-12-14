@@ -175,6 +175,13 @@ section.tight { padding: 32px 0; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 26px 28px;
+  /* Grid rows stretch every card to the tallest sibling's height; without
+     this, shorter cards' content just sits at the top, leaving a ragged
+     strip of dead space above each card's buttons at a different height
+     per card. Flex column + margin-top:auto on .links (below) pins every
+     card's closing action row to the same bottom edge instead. */
+  display: flex;
+  flex-direction: column;
 }
 .card h3 {
   margin: 0 0 10px;
@@ -183,6 +190,9 @@ section.tight { padding: 32px 0; }
 .card p { color: var(--text-soft); margin: 0 0 16px; font-size: 0.95rem; }
 .card .tag {
   display: inline-block;
+  /* .card is now a flex column (see above); flex's default align-items:stretch
+     would otherwise expand this inline-block badge to the full card width. */
+  align-self: flex-start;
   font-size: 0.7rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -193,7 +203,7 @@ section.tight { padding: 32px 0; }
   border-radius: 999px;
   margin-bottom: 12px;
 }
-.card .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.card .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
 .card .links a {
   font-size: 0.85rem;
   font-weight: 600;
@@ -417,6 +427,131 @@ a.app-chip:hover { color: var(--text); border-color: var(--accent-blue); }
 @media (max-width: 760px) {
   .journey li { grid-template-columns: 40px 1fr; }
   .journey li .app-chip { grid-column: 2; justify-self: start; }
+}
+
+/* ---------- lifecycle flow diagram ---------- */
+.flow-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 32px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.flow-legend .dot {
+  display: inline-block;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.flow-legend .provider .dot { background: var(--accent-purple); }
+.flow-legend .client .dot { background: var(--accent-blue); }
+.flow-legend .auto .dot { background: var(--text-muted); }
+.flow-legend .everyone .dot { background: #34d399; }
+
+.flow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 28px;
+  margin: 0 0 40px;
+  padding-top: 4px;
+}
+.flow::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 2%;
+  right: 2%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.flow-node {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 6px;
+}
+.flow-node .num {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.flow-node.provider .num { border-color: var(--accent-purple); color: var(--accent-purple); }
+.flow-node.client .num { border-color: var(--accent-blue); color: var(--accent-blue); }
+.flow-node.auto .num { border-color: var(--text-muted); color: var(--text-muted); }
+.flow-node.everyone .num { border-color: #34d399; color: #34d399; }
+.flow-node.conditional .num { border-style: dashed; }
+.flow-node .label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+.flow-node .sublabel {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+@media (max-width: 760px) {
+  .flow::before { display: none; }
+  .flow { justify-content: flex-start; }
+  .flow-node { flex: 0 1 30%; min-width: 92px; }
+}
+
+.flow-ref {
+  border-top: 1px solid var(--border);
+}
+.flow-ref-row {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.flow-ref-row .who {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.flow-ref-row .who .n {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.flow-ref-row .actor-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.flow-ref-row p { margin: 0; color: var(--text-soft); font-size: 0.88rem; }
+.flow-ref-row .app-chip { margin-top: 0; justify-self: end; }
+@media (max-width: 760px) {
+  .flow-ref-row { grid-template-columns: 1fr; gap: 6px; }
+  .flow-ref-row .app-chip { justify-self: start; }
 }
 
 .path-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

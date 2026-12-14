@@ -133,72 +133,98 @@ permalink: /fcss/
       <p>One flow, three apps. Each step names the app where it happens, so you always know where to go next.</p>
     </div>
 
-    <ol class="journey">
-      <li>
-        <div>
-          <span class="actor">Provider &middot; once</span>
-          <h4>Register and pass KYC</h4>
-          <p>The provider registers its organization, miner IDs, locations and service classes, and completes identity verification. It's then listed in the public directory.</p>
-        </div>
+    <div class="flow-legend">
+      <span class="provider"><span class="dot"></span>Provider</span>
+      <span class="client"><span class="dot"></span>Client</span>
+      <span class="auto"><span class="dot"></span>Automatic</span>
+      <span class="everyone"><span class="dot"></span>Everyone</span>
+    </div>
+
+    <div class="flow" role="img" aria-label="Eight-step flow: provider registers and publishes offers, client creates an account, prepares a dataset and approves deals, the match happens automatically, everyone can watch the evidence, and the client can trigger a repair if needed.">
+      <div class="flow-node provider">
+        <span class="num">1</span>
+        <span class="label">Register &amp; KYC</span>
+        <span class="sublabel">Provider</span>
+      </div>
+      <div class="flow-node provider">
+        <span class="num">2</span>
+        <span class="label">Publish offers</span>
+        <span class="sublabel">Provider</span>
+      </div>
+      <div class="flow-node client">
+        <span class="num">3</span>
+        <span class="label">Create account</span>
+        <span class="sublabel">Client</span>
+      </div>
+      <div class="flow-node client">
+        <span class="num">4</span>
+        <span class="label">Prepare dataset</span>
+        <span class="sublabel">Client</span>
+      </div>
+      <div class="flow-node client">
+        <span class="num">5</span>
+        <span class="label">Approve deals</span>
+        <span class="sublabel">Client</span>
+      </div>
+      <div class="flow-node auto">
+        <span class="num">6</span>
+        <span class="label">Match &amp; seal</span>
+        <span class="sublabel">Automatic</span>
+      </div>
+      <div class="flow-node everyone">
+        <span class="num">7</span>
+        <span class="label">Watch evidence</span>
+        <span class="sublabel">Everyone</span>
+      </div>
+      <div class="flow-node client conditional">
+        <span class="num">8</span>
+        <span class="label">Repair</span>
+        <span class="sublabel">If needed</span>
+      </div>
+    </div>
+
+    <div class="flow-ref">
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">1</span>Register &amp; KYC<span class="actor-tag">Provider &middot; once</span></div>
+        <p>Registers org, miner IDs, locations and service classes; completes identity verification. Then listed in the public directory.</p>
         <a class="app-chip sp" href="{{ site.fcss.sp_app }}/">SP registration</a>
-      </li>
-      <li>
-        <div>
-          <span class="actor">Provider &middot; once</span>
-          <h4>Publish offers on the PoRep Market</h4>
-          <p>The provider publishes its price and the service levels it commits to: retrievability, bandwidth, latency and indexing.</p>
-        </div>
+      </div>
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">2</span>Publish offers<span class="actor-tag">Provider &middot; once</span></div>
+        <p>Publishes price and the service levels it commits to: retrievability, bandwidth, latency, indexing.</p>
         <a class="app-chip cli" href="{{ site.fcss.cli }}">PoRep Market CLI</a>
-      </li>
-      <li>
-        <div>
-          <span class="actor">Client &middot; once</span>
-          <h4>Create an account and verify identity</h4>
-          <p>The client signs up, verifies their email, completes identity verification and connects a wallet.</p>
-        </div>
+      </div>
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">3</span>Create account<span class="actor-tag">Client &middot; once</span></div>
+        <p>Signs up, verifies email and identity, and connects a wallet.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/signup">Client app</a>
-      </li>
-      <li>
-        <div>
-          <span class="actor">Client &middot; per dataset</span>
-          <h4>Prepare the dataset</h4>
-          <p>The data is packed into CAR files and uploaded to a bucket the client controls, with a manifest that lists every piece. A script or an AI agent can do this for you.</p>
-        </div>
+      </div>
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">4</span>Prepare dataset<span class="actor-tag">Client &middot; per dataset</span></div>
+        <p>Packs data into CAR files in a client-controlled bucket, with a manifest listing every piece. A script or an AI agent can do this.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/AGENT_PROMPT.md">Preparation guide</a>
-      </li>
-      <li>
-        <div>
-          <span class="actor">Client &middot; per dataset</span>
-          <h4>Review the quote and approve two deals</h4>
-          <p>The client sees the size and price of the storage term, then signs each transaction in their own wallet. FCSS always places two copies with two different provider organizations.</p>
-        </div>
+      </div>
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">5</span>Approve deals<span class="actor-tag">Client &middot; per dataset</span></div>
+        <p>Reviews the quote and signs two deals in their own wallet &mdash; two copies, two different provider organizations.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client dashboard</a>
-      </li>
-      <li>
-        <div>
-          <span class="actor">Automatic</span>
-          <h4>Match, seal and prove</h4>
-          <p>The market matches each deal to a provider offer that meets its terms. The provider downloads the pieces, seals them and starts proving. The deal becomes active and payment starts through Filecoin&nbsp;Pay.</p>
-        </div>
+      </div>
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">6</span>Match &amp; seal<span class="actor-tag">Automatic</span></div>
+        <p>The market matches each deal to a qualifying offer. The provider downloads the pieces, seals them, and starts proving; payment starts through Filecoin&nbsp;Pay.</p>
         <a class="app-chip status" href="{{ site.fcss.status_app }}/deals">Deals view</a>
-      </li>
-      <li>
-        <div>
-          <span class="actor">Everyone &middot; ongoing</span>
-          <h4>Watch the evidence</h4>
-          <p>The client follows their own deals in the client dashboard. Anyone can see every dataset's copies and each provider's proof health in the public status dashboard.</p>
-        </div>
+      </div>
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">7</span>Watch evidence<span class="actor-tag">Everyone &middot; ongoing</span></div>
+        <p>The client follows their deals in the client dashboard. Anyone can see every dataset's copies and each provider's proof health publicly.</p>
         <a class="app-chip status" href="{{ site.fcss.status_app }}/datasets">Status dashboard</a>
-      </li>
-      <li>
-        <div>
-          <span class="actor">Client &middot; if needed</span>
-          <h4>Repair</h4>
-          <p>If a provider stops delivering, the client triggers a repair and the copy is moved to a new provider. Once triggered, it runs automatically.</p>
-        </div>
+      </div>
+      <div class="flow-ref-row">
+        <div class="who"><span class="n">8</span>Repair<span class="actor-tag">Client &middot; if needed</span></div>
+        <p>If a provider stops delivering, the client triggers a repair and the copy moves to a new provider automatically.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client dashboard</a>
-      </li>
-    </ol>
+      </div>
+    </div>
   </div>
 </section>
 
