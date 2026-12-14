@@ -80,7 +80,7 @@ covers macOS (Intel and Apple Silicon) and Linux, so a plain `bundle install`
 shouldn't need to fetch anything platform-specific that isn't already listed
 under `PLATFORMS` in the lockfile.
 
-**Why a modern Ruby alone isn't enough — two more fixes already in this repo, for context:**
+**Why a modern Ruby alone isn't enough — three more fixes already in this repo, for context:**
 
 1. **`csv`/`logger`/`base64`/`bigdecimal` gems in the Gemfile.** `github-pages`
    pins Jekyll 3.x, which bare-`require`s these as if they were still default
@@ -97,13 +97,25 @@ under `PLATFORMS` in the lockfile.
    `_plugins/`, regardless of Ruby version. It has to be a real gem in the
    `:jekyll_plugins` Bundler group (same group `github-pages` itself is in,
    in the Gemfile) — that group loads unconditionally, safe mode or not.
+3. **`Gemfile.lock`'s `BUNDLED WITH` line is kept in sync with a current
+   Bundler.** If it names an older Bundler than the one actually installed,
+   Bundler auto-installs and re-execs itself under that older version to
+   match — and if that older Bundler predates the gem releases available at
+   install time, it can't satisfy any recent version of `github-pages`'s
+   dependency chain and silently falls all the way back to ancient,
+   unrelated versions (symptom: `bundle install` reports things like
+   `jekyll was resolved to 1.4.3`, native-extension compile errors in gems
+   like `posix-spawn`/`yajl-ruby` that have nothing to do with this site,
+   and a `(was X.X.X)` downgrade next to gems the lockfile already had
+   pinned correctly). Regenerate the lockfile with the Bundler version you
+   actually run (`gem install bundler -v <your version>` and
+   `bundle _<version>_ install`) if this ever recurs after a Bundler
+   upgrade on your machine.
 
-Both are already wired up; you shouldn't need to do anything beyond
+All three are already wired up; you shouldn't need to do anything beyond
 `bundle install` for them. They're documented here only so the next person
 debugging a Jekyll error on this repo doesn't have to re-derive this from
-scratch — if `bundle exec jekyll serve` fails with something other than the
-Ruby-version `ffi` error above, check whether it's actually either of these
-two with a slightly different symptom first.
+scratch.
 
 ## Deploying
 
