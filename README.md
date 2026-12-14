@@ -80,13 +80,38 @@ covers macOS (Intel and Apple Silicon) and Linux, so a plain `bundle install`
 shouldn't need to fetch anything platform-specific that isn't already listed
 under `PLATFORMS` in the lockfile.
 
-**Why a modern Ruby alone isn't enough — three more fixes already in this repo, for context:**
+**If `bundle install` ever reports things like `jekyll was resolved to 1.4.3`,
+`github-pages was resolved to 15`, a bunch of `(was X.X.X)` downgrades, or
+native-extension compile errors in gems that have nothing to do with this
+site (`posix-spawn`, `yajl-ruby`, ...): the lockfile has gone stale relative
+to your Bundler/Ruby and needs regenerating — don't try to fix it gem by gem.**
+This happened twice while building this repo: once from a `BUNDLED WITH`
+version older than the Bundler actually running (Bundler auto-reinstalls and
+re-execs under the older one to force a deterministic resolve, and if that
+older Bundler predates recent `github-pages` releases, it can't satisfy them
+and falls all the way back to ancient ones instead); and once from the
+lockfile having been generated inside Docker rather than natively, which
+apparently doesn't reliably carry over to a real machine's resolution even
+when the recorded platform list nominally includes it. **Regenerate natively,
+not via Docker** — on whatever machine and Ruby/Bundler you actually run:
 
-1. **`csv`/`logger`/`base64`/`bigdecimal` gems in the Gemfile.** `github-pages`
-   pins Jekyll 3.x, which bare-`require`s these as if they were still default
-   gems. Ruby 3.4+ unbundled them from the default set, so without these
-   lines `jekyll serve` dies with a `LoadError` on the first one, then the
-   next, one `bundle install` cycle at a time.
+```bash
+rm Gemfile.lock
+bundle install     # resolves + writes a fresh Gemfile.lock for your exact Bundler/Ruby
+bundle exec jekyll serve   # confirm it actually serves before committing the new lockfile
+```
+
+**Why a modern Ruby alone isn't enough — the fixes already in this repo, for context:**
+
+1. **`csv` / `logger` / `base64` / `bigdecimal` / `webrick` gems in the
+   Gemfile.** `github-pages` pins Jekyll 3.x, which bare-`require`s these as
+   if they were still default gems (and, depending on exactly which Jekyll
+   3.x patch version gets resolved, doesn't always declare all of them as
+   real gem dependencies either — `webrick` specifically, needed only by
+   `jekyll serve`, not `jekyll build`). Ruby 3.4+ unbundled these from the
+   default set, so without these lines `jekyll serve` dies with a
+   `LoadError` on the first one, then the next, one `bundle install` cycle
+   at a time.
 2. **The `vendor/ruby32_taint_compat` gem.** Liquid 4.0.x (pulled in by
    Jekyll 3.x) calls `String#tainted?`, a method Ruby fully removed in 3.2.
    Without this, `jekyll build`/`serve` crashes with
@@ -97,22 +122,8 @@ under `PLATFORMS` in the lockfile.
    `_plugins/`, regardless of Ruby version. It has to be a real gem in the
    `:jekyll_plugins` Bundler group (same group `github-pages` itself is in,
    in the Gemfile) — that group loads unconditionally, safe mode or not.
-3. **`Gemfile.lock`'s `BUNDLED WITH` line is kept in sync with a current
-   Bundler.** If it names an older Bundler than the one actually installed,
-   Bundler auto-installs and re-execs itself under that older version to
-   match — and if that older Bundler predates the gem releases available at
-   install time, it can't satisfy any recent version of `github-pages`'s
-   dependency chain and silently falls all the way back to ancient,
-   unrelated versions (symptom: `bundle install` reports things like
-   `jekyll was resolved to 1.4.3`, native-extension compile errors in gems
-   like `posix-spawn`/`yajl-ruby` that have nothing to do with this site,
-   and a `(was X.X.X)` downgrade next to gems the lockfile already had
-   pinned correctly). Regenerate the lockfile with the Bundler version you
-   actually run (`gem install bundler -v <your version>` and
-   `bundle _<version>_ install`) if this ever recurs after a Bundler
-   upgrade on your machine.
 
-All three are already wired up; you shouldn't need to do anything beyond
+Both are already wired up; you shouldn't need to do anything beyond
 `bundle install` for them. They're documented here only so the next person
 debugging a Jekyll error on this repo doesn't have to re-derive this from
 scratch.

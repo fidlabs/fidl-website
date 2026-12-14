@@ -12,6 +12,7 @@ gem "csv"
 gem "logger"
 gem "base64"
 gem "bigdecimal"
+gem "webrick"
 
 # Liquid 4.0.x (pulled in by Jekyll 3.x above) calls a Ruby method that was
 # removed in Ruby 3.2 (see vendor/ruby32_taint_compat for why). This has to
