@@ -59,6 +59,11 @@ fcss:
   # FilOz: the public-good team maintaining the core Filecoin protocol
   # (proofs, FVM, network upgrades) everything above is built on.
   filoz: https://www.filoz.org
+  # The other two storage tiers in the Filecoin world, for the "which one do
+  # I actually want" comparison: FWSS (warm/fast, part of FOC) and Fil One
+  # (enterprise, SOC2-compliant, built by the Filecoin Foundation team).
+  fwss: https://www.filecoin.cloud/warm-storage-service
+  filone: https://www.filone.com
 
 contact:
   email: info@fidl.tech

@@ -205,6 +205,16 @@ section.tight { padding: 32px 0; }
 }
 .card .links a:hover { border-color: var(--accent-blue); color: var(--accent-blue); text-decoration: none; }
 
+.card.current {
+  border-color: var(--accent-purple);
+  background: linear-gradient(180deg, rgba(124,77,255,0.08), var(--bg-card) 60%);
+}
+.card.current .tag {
+  color: #fff;
+  background: var(--accent-grad);
+  border-color: transparent;
+}
+
 .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
 
 /* ---------- pillars (What We Do) ---------- */
