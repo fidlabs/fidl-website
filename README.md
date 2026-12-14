@@ -1,15 +1,42 @@
 # fidl.tech — FIDL website
 
-Static Jekyll site for Filecoin Incentive Design Labs, built to replace the
-previous Google Sites instance (which centered on Filecoin Plus / DataCap
-tooling) with content reflecting FIDL's current work: the PoRep Market /
-Filecoin Cold Storage Service, SLA/QoS verification, Solstice (FIP-0118)
-infrastructure, and transparency dashboards. Old Fil+-era news posts were
-preserved under News → "Filecoin Plus era archive" rather than deleted.
+Static Jekyll site for Filecoin Incentive Design Labs, published at
+`www.fidl.tech`. This rebuild replaced a previous Google Sites instance
+(which centered on Filecoin Plus / DataCap tooling) with content reflecting
+FIDL's current work: the PoRep Market / Filecoin Cold Storage Service,
+SLA/QoS verification, Solstice (FIP-0118) infrastructure, and transparency
+dashboards. Old Fil+-era news posts were preserved under News → "Filecoin
+Plus era archive" rather than deleted.
 
-## Structure
+**Just here to fix a typo or add a news post?** Jump to [Editing
+content](#editing-content) — you don't need to build the site locally for
+that; GitHub's web editor and a pull request are enough, and Pages rebuilds
+automatically on merge.
 
-- `_config.yml` — site config, nav, contact info.
+## Quick start
+
+To preview changes locally before pushing:
+
+```bash
+docker run --rm -it \
+  -v "$PWD":/srv/jekyll \
+  -p 4000:4000 \
+  jekyll/jekyll:latest \
+  bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --no-watch"
+```
+
+Open `http://localhost:4000`. No local Ruby needed — just Docker. The
+`--no-watch` is required (see [Local development](#local-development) for
+why); re-run the same command after each change instead of relying on
+auto-reload.
+
+Prefer a native setup with live-reload? See [Local
+development](#local-development) below.
+
+## Repository structure
+
+- `_config.yml` — site config, nav, contact info, and the `fcss:` map of
+  FCSS app URLs (see below).
 - `_layouts/` — `default` (header/footer shell), `prose` (markdown content
   pages), `news-post` (individual news items).
 - `_includes/` — header, footer, head partials.
@@ -26,7 +53,8 @@ preserved under News → "Filecoin Plus era archive" rather than deleted.
   and `AGENT_PROMPT.md` tells agents to use the client app's copy.
 - `assets/` — CSS and the FIDL logo/favicon (pulled from the previous site).
 - `vendor/ruby32_taint_compat/` — a tiny local gem (not a build artifact —
-  committed on purpose). See "Preview locally" below for why it exists.
+  committed on purpose). See [Local development](#local-development) for why
+  it exists.
 
 **FCSS scripts and agent prompt:** this site does not host copies. The client
 app (`clients.fcss.fidl.tech`) serves `AGENT_PROMPT.md`,
@@ -34,7 +62,7 @@ app (`clients.fcss.fidl.tech`) serves `AGENT_PROMPT.md`,
 tooling revision it supports, and every page here links there. Don't add copies
 back: they drift, and an older copy of the prompt auto-confirmed transactions.
 
-## How the FCSS apps fit together
+### How the FCSS apps fit together
 
 | Role | Where they start | Where they go next |
 | --- | --- | --- |
@@ -44,56 +72,99 @@ back: they drift, and an older copy of the prompt auto-confirmed transactions.
 
 The apps are separate deployments with their own backends, so they stay on
 their own subdomains. This site is the front door that links them into one
-flow.
+flow. Every link to them reads its URL from `site.fcss.*` in `_config.yml` —
+change an app's URL once there, not on every page that links to it.
 
-## Preview locally
+## Editing content
 
-macOS ships Ruby 2.6, which is too old for this Gemfile (`github-pages` pulls
-in `ffi`, which needs Ruby >= 3.0). Install a current Ruby — either via
-Homebrew, or skip local Ruby entirely with Docker:
+For wording/copy changes, you don't need a local build at all:
 
-**Docker (no local Ruby needed):**
+1. Edit the relevant file directly on GitHub (pages are plain HTML with
+   Liquid tags, or Markdown for `docs.md` and `_news/*.md`) and open a pull
+   request, or branch and edit locally if you prefer.
+2. Merging to `main` triggers GitHub Pages' own build — no local preview
+   required for small changes, though it's safer to preview first for
+   anything touching layout or new pages (see [Quick start](#quick-start)).
+
+Common tasks:
+
+- **Add a news post** — add a new file under `_news/`, following the front
+  matter in an existing one (`title`, `date`; omit `era` for current posts,
+  set `era: "Fil+ archive"` to file it under the archive instead of the main
+  feed). It appears automatically on `/news/` — no other file needs editing.
+- **Change an FCSS app URL** (client app, SP app, status dashboard, docs,
+  CLI, agent skill, FWSS, Fil One) — edit the single `fcss:` map in
+  `_config.yml`. Every page that links to that app picks it up automatically.
+- **Add/edit a product or card** — the card markup pattern (`<div
+  class="card">...<div class="links">...</div></div>`) is reused across
+  `index.html`, `products.html`, and the `fcss/` pages; copy an existing one
+  as a template. The CSS stretches every card in a row to match its tallest
+  sibling and pins the `.links` row to the bottom automatically, so cards in
+  the same row don't need matching amounts of body text to stay visually
+  aligned.
+- **Change the color palette, spacing, or any shared component** — everything
+  lives in the one file, `assets/css/style.css`.
+
+## Local development
+
+### Quick start, repeated
 
 ```bash
 docker run --rm -it \
   -v "$PWD":/srv/jekyll \
   -p 4000:4000 \
   jekyll/jekyll:latest \
-  bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0"
+  bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --no-watch"
 ```
 
-**Native, with a real Ruby (Homebrew):**
+**`--no-watch` is required inside this Docker image specifically** — Jekyll's
+file-watcher does a platform check that reads `/proc/version` (to detect
+"bash on Windows"), and the old `pathutil` gem this stack depends on crashes
+with `TypeError: no implicit conversion of Hash into Integer` on Linux's
+`/proc/version` under a modern Ruby's `IO.read` keyword-argument handling.
+It's **Linux/Docker-only** — doesn't affect a native macOS run — but means
+no auto-reload in Docker: re-run the command above after each change.
+
+### Native, with a real Ruby (Homebrew)
+
+Only worth it over Docker if you want live-reload (`jekyll serve` without
+`--no-watch`, which does work natively on macOS):
 
 ```bash
 brew install ruby
 echo 'export PATH="/opt/homebrew/opt/ruby/bin:$PATH"' >> ~/.zshrc   # Apple Silicon; use /usr/local on Intel
 exec zsh   # reload the shell, or open a new terminal
-ruby -v    # confirm it's now 3.x, not the system 2.6.10
+ruby -v    # confirm it's now 3.x, not macOS's system 2.6.10
 bundle install
 bundle exec jekyll serve
 ```
 
-Either way, open `http://localhost:4000` once it's serving. `Gemfile.lock` is
-committed (deliberately, unlike most Jekyll starter templates — see below) so
-`bundle install` resolves the same gem versions on every machine; it already
-covers macOS (Intel and Apple Silicon) and Linux, so a plain `bundle install`
-shouldn't need to fetch anything platform-specific that isn't already listed
-under `PLATFORMS` in the lockfile.
+`Gemfile.lock` is committed (deliberately, unlike most Jekyll starter
+templates) so `bundle install` resolves the same gem versions on every
+machine; it already covers macOS (Intel and Apple Silicon) and Linux.
 
-**If `bundle install` ever reports things like `jekyll was resolved to 1.4.3`,
+<details>
+<summary><strong>Troubleshooting: if `bundle install` ever goes sideways</strong> (click to expand — background on why this Gemfile/lockfile looks the way it does)</summary>
+
+This stack (`github-pages` pinning Jekyll 3.x) predates modern Ruby by
+several major versions, so getting it running on a current Ruby took a few
+rounds of real debugging. Documented here so nobody has to re-derive it:
+
+**If `bundle install` reports things like `jekyll was resolved to 1.4.3`,
 `github-pages was resolved to 15`, a bunch of `(was X.X.X)` downgrades, or
 native-extension compile errors in gems that have nothing to do with this
 site (`posix-spawn`, `yajl-ruby`, ...): the lockfile has gone stale relative
-to your Bundler/Ruby and needs regenerating — don't try to fix it gem by gem.**
-This happened twice while building this repo: once from a `BUNDLED WITH`
-version older than the Bundler actually running (Bundler auto-reinstalls and
-re-execs under the older one to force a deterministic resolve, and if that
-older Bundler predates recent `github-pages` releases, it can't satisfy them
-and falls all the way back to ancient ones instead); and once from the
-lockfile having been generated inside Docker rather than natively, which
-apparently doesn't reliably carry over to a real machine's resolution even
-when the recorded platform list nominally includes it. **Regenerate natively,
-not via Docker** — on whatever machine and Ruby/Bundler you actually run:
+to your Bundler/Ruby and needs regenerating — don't try to fix it gem by
+gem.** This happened twice while building this repo: once from a `BUNDLED
+WITH` version older than the Bundler actually running (Bundler
+auto-reinstalls and re-execs under the older one to force a deterministic
+resolve, and if that older Bundler predates recent `github-pages` releases,
+it can't satisfy them and falls all the way back to ancient ones instead);
+and once from the lockfile having been generated inside Docker rather than
+natively, which didn't reliably carry over to a real machine's resolution
+even though the recorded platform list nominally included it. **Regenerate
+natively, not via Docker** — on whatever machine and Ruby/Bundler you
+actually run:
 
 ```bash
 rm Gemfile.lock
@@ -101,7 +172,8 @@ bundle install     # resolves + writes a fresh Gemfile.lock for your exact Bundl
 bundle exec jekyll serve   # confirm it actually serves before committing the new lockfile
 ```
 
-**Why a modern Ruby alone isn't enough — the fixes already in this repo, for context:**
+**Why a modern Ruby alone isn't enough** — the fixes already in this repo,
+for context:
 
 1. **`csv` / `logger` / `base64` / `bigdecimal` / `webrick` gems in the
    Gemfile.** `github-pages` pins Jekyll 3.x, which bare-`require`s these as
@@ -122,11 +194,16 @@ bundle exec jekyll serve   # confirm it actually serves before committing the ne
    `_plugins/`, regardless of Ruby version. It has to be a real gem in the
    `:jekyll_plugins` Bundler group (same group `github-pages` itself is in,
    in the Gemfile) — that group loads unconditionally, safe mode or not.
+3. **The Docker `--watch` crash** described above, under "Native, with a
+   real Ruby" — Linux-only, unrelated to Ruby version; just pass `--no-watch`
+   in Docker.
 
-Both are already wired up; you shouldn't need to do anything beyond
+All three are already wired up; you shouldn't need to do anything beyond
 `bundle install` for them. They're documented here only so the next person
 debugging a Jekyll error on this repo doesn't have to re-derive this from
 scratch.
+
+</details>
 
 ## Deploying
 
@@ -149,7 +226,7 @@ Until the DNS/Pages switch is flipped, this repo doesn't affect the live
 `www.fidl.tech` site at all — it's safe to merge, review, and iterate on
 first.
 
-## Content notes for whoever edits this next
+## Maintenance notes
 
 - Every factual claim about current products (PoRep Market V2, FCSS, Solstice
   Watchtower/Cranker, SLA/SLI tooling, Filecoin Tempo, TOADS) is grounded in
