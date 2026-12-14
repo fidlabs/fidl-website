@@ -25,6 +25,8 @@ preserved under News → "Filecoin Plus era archive" rather than deleted.
 - `tools/fcss/` — legacy URLs only: `index.html` redirects to `/fcss/store/`,
   and `AGENT_PROMPT.md` tells agents to use the client app's copy.
 - `assets/` — CSS and the FIDL logo/favicon (pulled from the previous site).
+- `vendor/ruby32_taint_compat/` — a tiny local gem (not a build artifact —
+  committed on purpose). See "Preview locally" below for why it exists.
 
 **FCSS scripts and agent prompt:** this site does not host copies. The client
 app (`clients.fcss.fidl.tech`) serves `AGENT_PROMPT.md`,
@@ -47,8 +49,8 @@ flow.
 ## Preview locally
 
 macOS ships Ruby 2.6, which is too old for this Gemfile (`github-pages` pulls
-in `ffi`, which needs Ruby >= 3.0) — `bundle install` fails on system Ruby
-with an `ffi-... requires ruby version >= 3.0` error. Two ways around it:
+in `ffi`, which needs Ruby >= 3.0). Install a current Ruby — either via
+Homebrew, or skip local Ruby entirely with Docker:
 
 **Docker (no local Ruby needed):**
 
@@ -71,7 +73,37 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Either way, open `http://localhost:4000` once it's serving.
+Either way, open `http://localhost:4000` once it's serving. `Gemfile.lock` is
+committed (deliberately, unlike most Jekyll starter templates — see below) so
+`bundle install` resolves the same gem versions on every machine; it already
+covers macOS (Intel and Apple Silicon) and Linux, so a plain `bundle install`
+shouldn't need to fetch anything platform-specific that isn't already listed
+under `PLATFORMS` in the lockfile.
+
+**Why a modern Ruby alone isn't enough — two more fixes already in this repo, for context:**
+
+1. **`csv`/`logger`/`base64`/`bigdecimal` gems in the Gemfile.** `github-pages`
+   pins Jekyll 3.x, which bare-`require`s these as if they were still default
+   gems. Ruby 3.4+ unbundled them from the default set, so without these
+   lines `jekyll serve` dies with a `LoadError` on the first one, then the
+   next, one `bundle install` cycle at a time.
+2. **The `vendor/ruby32_taint_compat` gem.** Liquid 4.0.x (pulled in by
+   Jekyll 3.x) calls `String#tainted?`, a method Ruby fully removed in 3.2.
+   Without this, `jekyll build`/`serve` crashes with
+   `NoMethodError: undefined method 'tainted?'` the moment it renders the
+   first template. This can't be a plain `_plugins/*.rb` file — `github-pages`
+   forces Jekyll's "safe mode" on by default for local builds (to mirror
+   GitHub's own production sandbox), and safe mode disables everything in
+   `_plugins/`, regardless of Ruby version. It has to be a real gem in the
+   `:jekyll_plugins` Bundler group (same group `github-pages` itself is in,
+   in the Gemfile) — that group loads unconditionally, safe mode or not.
+
+Both are already wired up; you shouldn't need to do anything beyond
+`bundle install` for them. They're documented here only so the next person
+debugging a Jekyll error on this repo doesn't have to re-derive this from
+scratch — if `bundle exec jekyll serve` fails with something other than the
+Ruby-version `ffi` error above, check whether it's actually either of these
+two with a slightly different symptom first.
 
 ## Deploying
 

@@ -12,3 +12,11 @@ gem "csv"
 gem "logger"
 gem "base64"
 gem "bigdecimal"
+
+# Liquid 4.0.x (pulled in by Jekyll 3.x above) calls a Ruby method that was
+# removed in Ruby 3.2 (see vendor/ruby32_taint_compat for why). This has to
+# be in the :jekyll_plugins group, not a _plugins/*.rb file — github-pages
+# forces Jekyll's safe mode on for local builds, which disables _plugins/
+# entirely regardless of Ruby version, but gems in this Bundler group load
+# unconditionally.
+gem "ruby32_taint_compat", path: "vendor/ruby32_taint_compat", group: :jekyll_plugins

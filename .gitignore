@@ -3,7 +3,9 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 .bundle/
-vendor/
+# Only ignore an actual local bundle install path (`bundle install --path
+# vendor/bundle`), not vendor/ as a whole — vendor/ruby32_taint_compat is a
+# real, tracked, path-based gem (see Gemfile).
+vendor/bundle/
 *.gem
 .DS_Store
-Gemfile.lock
