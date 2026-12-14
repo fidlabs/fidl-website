@@ -14,7 +14,8 @@ permalink: /docs/
   end, with guides to [store a dataset]({{ '/fcss/store/' | relative_url }}) and
   [provide cold storage]({{ '/fcss/provide/' | relative_url }}).
 - **[FCSS on docs.filecoin.io]({{ site.fcss.docs }})** — the reference documentation,
-  as part of Filecoin Onchain Cloud.
+  as part of **[Filecoin Onchain Cloud]({{ site.fcss.foc }})** (see also its
+  **[overview docs]({{ site.fcss.foc_docs }})**).
 - **[FCSS agent prompt]({{ site.fcss.client_app }}/AGENT_PROMPT.md)** — the instructions
   to give an AI agent; kept in the client app next to the scripts it uses.
 - **[filecoin-porep-market-tooling](https://github.com/fidlabs/filecoin-porep-market-tooling)** —
@@ -23,6 +24,9 @@ permalink: /docs/
   skill, the upstream preparation and provider-handoff reference. To onboard with an
   agent, use the [FCSS agent prompt]({{ site.fcss.client_app }}/AGENT_PROMPT.md), which
   adds the FCSS safety rules on top of it.
+- **[FilOz]({{ site.fcss.filoz }})** — the public-good team maintaining the core
+  Filecoin protocol (proofs, FVM, network upgrades) that PoRep Market, FCSS, and
+  everything else here is built on.
 
 ## Quality-of-service verification
 

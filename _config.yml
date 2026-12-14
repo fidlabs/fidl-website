@@ -44,7 +44,8 @@ nav:
   - title: News
     url: /news/
 
-# The three FCSS apps. Defined once here so every page links to the same place.
+# The three FCSS apps, plus the wider ecosystem FCSS sits inside. Defined once
+# here so every page links to the same place.
 fcss:
   client_app: https://clients.fcss.fidl.tech
   sp_app: https://peertopool.fidl.tech
@@ -52,6 +53,12 @@ fcss:
   docs: https://docs.filecoin.io/build/filecoin-onchain-cloud/fcss
   cli: https://github.com/fidlabs/filecoin-porep-market-tooling
   agent_skill: https://github.com/fidlabs/agent-skills/tree/main/fcss-client
+  # Filecoin Onchain Cloud: the platform FCSS is one service of.
+  foc: https://www.filecoin.cloud
+  foc_docs: https://docs.filecoin.io/build-on-filecoin/filecoin-onchain-cloud
+  # FilOz: the public-good team maintaining the core Filecoin protocol
+  # (proofs, FVM, network upgrades) everything above is built on.
+  filoz: https://www.filoz.org
 
 contact:
   email: info@fidl.tech
