@@ -1,4 +1,9 @@
 :root {
+  /* Tells the browser this page is intentionally dark, so it doesn't try
+     to "helpfully" force its own dark-mode color inversion on top of an
+     already-dark design — that's a real, if rare, cause of button/link
+     text going hard-to-read against its own background. */
+  color-scheme: dark;
   --bg: #0a0a0f;
   --bg-raised: #121219;
   --bg-card: #15151f;
