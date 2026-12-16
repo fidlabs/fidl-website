@@ -98,9 +98,9 @@ permalink: /products/
   <div class="wrap">
     <div class="section-head" style="text-align:left; margin-bottom:20px;">
       <h2 class="mt-0">Incentive infrastructure</h2>
-      <p style="margin:0;">Filecoin Plus and DataCap are winding down in favor of FIP&#8209;0118, &ldquo;Solstice&rdquo; &mdash; a Service Reward Actor paid directly from the block reward. FIDL runs the public infrastructure that keeps it observable and on schedule.</p>
+      <p style="margin:0;">Filecoin Plus and DataCap were deprecated at nv29 (October 2026) in favor of FIP&#8209;0118, &ldquo;Solstice&rdquo; &mdash; a Service Reward Actor paid directly from the block reward. FIDL runs the public infrastructure that keeps it observable and on schedule.</p>
     </div>
-    <div class="grid">
+    <div class="grid cols-3">
       <div class="card">
         <h3>Solstice Watchtower</h3>
         <p>
@@ -124,6 +124,18 @@ permalink: /products/
           <a href="https://github.com/fidlabs/solstice-cranker" target="_blank" rel="noopener">Repository</a>
         </div>
       </div>
+      <div class="card">
+        <h3>Filecoin Pay Volume Indexer</h3>
+        <p>
+          Indexes Filecoin Pay and Service Reward Actor on-chain events and calculates
+          each service orchestrator's quarterly payment volume under FIP&#8209;0118 &mdash;
+          the number the reward split is actually paid out against.
+        </p>
+        <div class="links">
+          <a href="https://fpvindexer.fidl.tech" target="_blank" rel="noopener">Live indexer</a>
+          <a href="https://github.com/fidlabs/fpv-indexer" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -141,6 +153,7 @@ permalink: /products/
           Filecoin &mdash; from onboarding through ongoing proof and retrieval health.
         </p>
         <div class="links">
+          <a href="https://dashboards.fidl.tech" target="_blank" rel="noopener">Live dashboards</a>
           <a href="https://github.com/fidlabs/filecoin-tempo" target="_blank" rel="noopener">Repository</a>
         </div>
       </div>
@@ -165,11 +178,11 @@ permalink: /products/
 <section id="legacy">
   <div class="wrap">
     <div class="section-head" style="text-align:left; margin-bottom:20px;">
-      <h2 class="mt-0">Filecoin Plus tooling (legacy, in wind-down)</h2>
+      <h2 class="mt-0">Filecoin Plus tooling (legacy)</h2>
       <p style="margin:0;">
-        We built and still maintain the tooling below for the Filecoin Plus /
-        DataCap era. It remains available while DataCap winds down under
-        FIP&#8209;0118, but it is no longer where our new work is focused.
+        We built and maintained the tooling below for the Filecoin Plus / DataCap
+        era, deprecated at nv29 under FIP&#8209;0118. It stays available for reference,
+        but it is no longer where our new work is focused.
       </p>
     </div>
     <div class="grid cols-3">

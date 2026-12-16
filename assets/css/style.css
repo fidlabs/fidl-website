@@ -117,6 +117,15 @@ nav.main-nav a.current { color: var(--text); background: var(--bg-raised); }
 .btn-primary {
   background: var(--accent-grad);
   color: #fff;
+  /* No border at all, rather than a "transparent" one: a hairline
+     transparent border over a gradient background can render as a faint
+     seam of a different shade at the edge (an antialiasing artifact, not
+     a color bug) in some browsers. Padding is bumped by the 1px this
+     removes on each side, so the button's rendered size still matches
+     .btn-secondary (which keeps a real 1px border) when the two sit in
+     the same row. */
+  border: none;
+  padding: 12px 23px;
 }
 .btn-primary:hover { filter: brightness(1.08); }
 .btn-secondary {
@@ -380,9 +389,22 @@ hr.sep { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
   margin-bottom: 6px;
 }
 .lane h3 { margin: 0 0 10px; font-size: 1.25rem; }
-.lane p { color: var(--text-soft); margin: 0 0 18px; flex-grow: 1; }
-.lane .btn { align-self: flex-start; }
-.lane .sub { margin-top: 12px; font-size: 0.9rem; }
+.lane p { color: var(--text-soft); margin: 0 0 18px; }
+/* margin-top:auto on the button (not flex-grow on the paragraph above it)
+   is what actually keeps buttons aligned across a row of lanes: growing
+   the paragraph only fills space AFTER its own natural line count is set,
+   so a lane whose text happens to wrap one line more than its siblings
+   still pushes its button down by that much. Pinning the button itself
+   to the bottom is immune to how many lines the paragraph above it wraps
+   to. */
+.lane .btn { align-self: flex-start; margin-top: auto; }
+/* min-height reserves 2 lines' worth of space at this font-size/line-height,
+   so a lane whose "Ready now? ..." links happen to fit on 1 line doesn't
+   end up shorter than its siblings. .sub sits AFTER .btn, so margin-top:auto
+   on .btn (above) only cancels out height differences before the button --
+   a shorter .sub would otherwise still pull that lane's button down to
+   keep the lane's overall (grid-stretched) height the same as the others. */
+.lane .sub { margin-top: 12px; font-size: 0.9rem; min-height: 3.3em; }
 .lane .sub a { color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px; }
 .lane .sub a:hover { color: var(--text); }
 
@@ -412,22 +434,39 @@ hr.sep { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
 .journey p { margin: 0; color: var(--text-soft); font-size: 0.95rem; }
 .journey .actor { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
+/* Same shape, weight, color and hover-end-state as .card .links a (below) --
+   these are the same kind of thing (a small secondary link tied to a card
+   or a step) and shouldn't look like two different components depending
+   on which page you're on. */
 .app-chip {
   display: inline-block;
   white-space: nowrap;
-  font-size: 0.8rem;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
   border: 1px solid var(--border);
-  color: var(--text-soft);
+  color: var(--text);
   background: var(--bg-raised);
   margin-top: 4px;
 }
-a.app-chip:hover { color: var(--text); border-color: var(--accent-blue); }
+a.app-chip:hover { color: var(--accent-blue); border-color: var(--accent-blue); }
 .app-chip.client { border-color: rgba(58, 166, 255, 0.45); }
 .app-chip.sp { border-color: rgba(124, 77, 255, 0.55); }
 .app-chip.status { border-color: rgba(52, 211, 153, 0.5); }
 .app-chip.cli { border-style: dashed; }
+
+/* A <span class="app-chip"> (no href) marks a step with no corresponding
+   app -- "Your machine", "Automatic", "Lotus", "Curio". It keeps the same
+   slot and spacing as a real chip so a row of steps still lines up, but
+   drops the fill, border and hover, so it reads as a label instead of
+   inviting a click that does nothing. */
+span.app-chip {
+  background: none;
+  border-color: transparent;
+  color: var(--text-muted);
+  font-weight: 400;
+}
 
 @media (max-width: 760px) {
   .journey li { grid-template-columns: 40px 1fr; }
@@ -533,12 +572,22 @@ a.app-chip:hover { color: var(--text); border-color: var(--accent-blue); }
   border-bottom: 1px solid var(--border);
 }
 .flow-ref-row .who {
+  /* Stacked, not inline: cramming the step title and an actor label like
+     "Provider · once" onto one baseline inside a narrow column was what
+     forced both of them to wrap to two lines. Title and tag each get
+     their own line instead, so neither has to share width with the
+     other. */
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex-direction: column;
+  gap: 3px;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text);
+}
+.flow-ref-row .who .title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 .flow-ref-row .who .n {
   color: var(--text-muted);

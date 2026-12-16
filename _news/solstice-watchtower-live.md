@@ -3,8 +3,8 @@ title: "Solstice Watchtower: public monitoring for Filecoin's post-Fil+ reward s
 date: 2026-12-12
 ---
 
-Filecoin Plus and DataCap are winding down in favor of
-[FIP&#8209;0118, "Solstice"](https://github.com/filecoin-project/FIPs/discussions/1249) —
+Filecoin Plus and DataCap were deprecated at nv29 (October 2026) in favor of
+[FIP&#8209;0118, "Solstice"](https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0118.md) —
 a Service Reward Actor that pays storage services directly out of a share of
 the block reward, gated by a Service Weight Actor on f02.
 

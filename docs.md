@@ -46,10 +46,15 @@ permalink: /docs/
   `OBSERVABILITY.md`. Live at [watchtower.fidl.tech](https://watchtower.fidl.tech).
 - **[Solstice Cranker](https://github.com/fidlabs/solstice-cranker)** — the
   automation keeping Solstice's quarterly on-chain steps on schedule.
+- **[Filecoin Pay Volume Indexer (fpv-indexer)](https://github.com/fidlabs/fpv-indexer)** —
+  indexes Filecoin Pay and Service Reward Actor events and calculates each service's
+  quarterly payment volume under FIP&#8209;0118. Live at
+  [fpvindexer.fidl.tech](https://fpvindexer.fidl.tech).
 - **[Filecoin Attestation Service](https://github.com/fidlabs/filecoin-attestation-service)** —
   on-chain attestations supporting the service-reward eligibility layer.
-- **FIP&#8209;0118 background** — the originating proposal:
-  [filecoin-project/FIPs Discussion #1249](https://github.com/filecoin-project/FIPs/discussions/1249).
+- **[FIP&#8209;0118](https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0118.md)** —
+  "(Solstice) Deprecate Fil+ and Fund Services via Block-Reward Split," activated on
+  mainnet at nv29 (October 2026).
 
 ## Dashboards &amp; the data commons
 

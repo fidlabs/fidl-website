@@ -185,42 +185,42 @@ permalink: /fcss/
 
     <div class="flow-ref">
       <div class="flow-ref-row">
-        <div class="who"><span class="n">1</span>Register &amp; KYC<span class="actor-tag">Provider &middot; once</span></div>
+        <div class="who"><span class="title"><span class="n">1</span>Register &amp; KYC</span><span class="actor-tag">Provider &middot; once</span></div>
         <p>Registers org, miner IDs, locations and service classes; completes identity verification. Then listed in the public directory.</p>
         <a class="app-chip sp" href="{{ site.fcss.sp_app }}/">SP registration</a>
       </div>
       <div class="flow-ref-row">
-        <div class="who"><span class="n">2</span>Publish offers<span class="actor-tag">Provider &middot; once</span></div>
+        <div class="who"><span class="title"><span class="n">2</span>Publish offers</span><span class="actor-tag">Provider &middot; once</span></div>
         <p>Publishes price and the service levels it commits to: retrievability, bandwidth, latency, indexing.</p>
         <a class="app-chip cli" href="{{ site.fcss.cli }}">PoRep Market CLI</a>
       </div>
       <div class="flow-ref-row">
-        <div class="who"><span class="n">3</span>Create account<span class="actor-tag">Client &middot; once</span></div>
+        <div class="who"><span class="title"><span class="n">3</span>Create account</span><span class="actor-tag">Client &middot; once</span></div>
         <p>Signs up, verifies email and identity, and connects a wallet.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/signup">Client app</a>
       </div>
       <div class="flow-ref-row">
-        <div class="who"><span class="n">4</span>Prepare dataset<span class="actor-tag">Client &middot; per dataset</span></div>
+        <div class="who"><span class="title"><span class="n">4</span>Prepare dataset</span><span class="actor-tag">Client &middot; per dataset</span></div>
         <p>Packs data into CAR files in a client-controlled bucket, with a manifest listing every piece. A script or an AI agent can do this.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/AGENT_PROMPT.md">Preparation guide</a>
       </div>
       <div class="flow-ref-row">
-        <div class="who"><span class="n">5</span>Approve deals<span class="actor-tag">Client &middot; per dataset</span></div>
+        <div class="who"><span class="title"><span class="n">5</span>Approve deals</span><span class="actor-tag">Client &middot; per dataset</span></div>
         <p>Reviews the quote and signs two deals in their own wallet &mdash; two copies, two different provider organizations.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client dashboard</a>
       </div>
       <div class="flow-ref-row">
-        <div class="who"><span class="n">6</span>Match &amp; seal<span class="actor-tag">Automatic</span></div>
+        <div class="who"><span class="title"><span class="n">6</span>Match &amp; seal</span><span class="actor-tag">Automatic</span></div>
         <p>The market matches each deal to a qualifying offer. The provider downloads the pieces, seals them, and starts proving; payment starts through Filecoin&nbsp;Pay.</p>
         <a class="app-chip status" href="{{ site.fcss.status_app }}/deals">Deals view</a>
       </div>
       <div class="flow-ref-row">
-        <div class="who"><span class="n">7</span>Watch evidence<span class="actor-tag">Everyone &middot; ongoing</span></div>
+        <div class="who"><span class="title"><span class="n">7</span>Watch evidence</span><span class="actor-tag">Everyone &middot; ongoing</span></div>
         <p>The client follows their deals in the client dashboard. Anyone can see every dataset's copies and each provider's proof health publicly.</p>
         <a class="app-chip status" href="{{ site.fcss.status_app }}/datasets">Status dashboard</a>
       </div>
       <div class="flow-ref-row">
-        <div class="who"><span class="n">8</span>Repair<span class="actor-tag">Client &middot; if needed</span></div>
+        <div class="who"><span class="title"><span class="n">8</span>Repair</span><span class="actor-tag">Client &middot; if needed</span></div>
         <p>If a provider stops delivering, the client triggers a repair and the copy moves to a new provider automatically.</p>
         <a class="app-chip client" href="{{ site.fcss.client_app }}/dashboard">Client dashboard</a>
       </div>

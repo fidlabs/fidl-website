@@ -73,15 +73,17 @@ permalink: /
         <span class="tag">Incentives</span>
         <h3>Solstice &amp; the post&#8209;Fil+ reward system</h3>
         <p>
-          Filecoin Plus and DataCap are being wound down in favor of FIP&#8209;0118
-          ("Solstice"), a Service Reward Actor that pays storage services directly out
-          of the block reward. FIDL runs the public watchtower that monitors Solstice
-          on-chain, plus the automation that keeps its quarterly on-chain steps landing
-          on time.
+          Filecoin Plus and DataCap were deprecated at nv29 (October 2026) in favor of
+          FIP&#8209;0118 ("Solstice"), a Service Reward Actor that pays storage services
+          directly out of the block reward. FIDL runs the public watchtower that
+          monitors Solstice on-chain, the automation that keeps its quarterly on-chain
+          steps landing on time, and the indexer that calculates each service's
+          quarterly Filecoin&nbsp;Pay volume under the same FIP.
         </p>
         <div class="links">
           <a href="https://watchtower.fidl.tech" target="_blank" rel="noopener">Solstice Watchtower</a>
           <a href="https://github.com/fidlabs/solstice-watchtower" target="_blank" rel="noopener">Watchtower repo</a>
+          <a href="https://fpvindexer.fidl.tech" target="_blank" rel="noopener">Volume indexer</a>
         </div>
       </div>
 
@@ -95,7 +97,7 @@ permalink: /
           network transparency extends to the data itself, not just the chain.
         </p>
         <div class="links">
-          <a href="{{ '/products/#transparency' | relative_url }}">Dashboards &amp; commons</a>
+          <a href="https://dashboards.fidl.tech" target="_blank" rel="noopener">Filecoin Tempo</a>
           <a href="https://toads.directory" target="_blank" rel="noopener">TOADS Directory</a>
         </div>
       </div>
